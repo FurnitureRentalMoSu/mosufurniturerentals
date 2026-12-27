@@ -418,7 +418,6 @@ body {
 .info-panel .desc + .price-table {margin-top:14px;}
 .product-option-field {margin-top:12px;}
 .product-option-field .cart-label {display:block;margin-bottom:7px;}
-.color-select,.sofa-code-input {box-sizing:border-box;display:block;width:100%;min-width:0;min-height:46px;border:1px solid #c7c7cc;border-radius:12px;background:#fff;color:#1c1c1e;font:inherit;font-size:16px;padding:10px 12px;}
 .variant-select {box-sizing:border-box;min-width:0;min-height:46px;font-size:16px;padding:10px 12px;}
 .qty-input {min-width:0;min-height:46px;font-size:16px!important;box-sizing:border-box;}
 .cart-controls {display:grid;grid-template-columns:auto minmax(65px,90px) minmax(0,1fr);gap:9px;align-items:center;}
@@ -575,35 +574,14 @@ body {
 <li><strong>Delivery Time:</strong> 3-5 days</li>
 </ul>
 </section>
-<!-- ==================== CATEGORY TABS ==================== -->
-<div class="category-tabs">
-<button class="category-tab active" data-category="furniture">
-            Furniture
-        </button>
-<button class="category-tab" data-category="electronics">
-            Electronics
-        </button>
-</div>
-<!-- ==================== FURNITURE ITEMS ==================== -->
-<section class="product-card furniture-item">
-<div class="image-gallery">
-<img decoding="async" loading="eager" fetchpriority="high" alt="Color Options" width="1254" height="1254" src="color-options-960.webp" srcset="color-options-480.webp 480w, color-options-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Choose Your Color</h2>
-<p class="desc">Off White | Wenge | Walnut | Wooden</p>
-</div>
-</section>
 <section class="product-card furniture-item">
 <div class="dots-container">
 <span class="dot active"></span>
 <span class="dot"></span>
-<span class="dot"></span>
 </div>
 <div class="image-gallery gallery-65">
-<img decoding="async" loading="lazy" alt="Essential Mattress" width="1025" height="834" src="essential-mattress-960.webp" srcset="essential-mattress-480.webp 480w, essential-mattress-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
+<img decoding="async" loading="eager" alt="Essential Mattress" width="1025" height="834" src="essential-mattress-960.webp" srcset="essential-mattress-480.webp 480w, essential-mattress-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
 <img decoding="async" loading="lazy" alt="Single Mattress" width="987" height="815" src="single-mattress-960.webp" srcset="single-mattress-480.webp 480w, single-mattress-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-<img decoding="async" loading="lazy" alt="Elite Mattress" width="1031" height="877" src="elite-mattress-960.webp" srcset="elite-mattress-480.webp 480w, elite-mattress-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
 </div>
 <div class="info-panel">
 <h2 class="title mattress-title">Mattress</h2>
@@ -618,26 +596,20 @@ body {
 </thead>
 <tbody>
 <tr>
-<td>Standard</td>
+<td>Standard 4 inches</td>
 <td>Rs.199/-</td>
 <td>Rs.299/-</td>
 <td>Rs.349/-</td>
 </tr>
 <tr>
-<td>Premium</td>
-<td>Rs.249/-</td>
-<td>Rs.349/-</td>
-<td>Rs.449/-</td>
-</tr>
-<tr>
-<td>Elite</td>
+<td>Premium 5 inches</td>
 <td>Rs.299/-</td>
-<td>Rs.449/-</td>
+<td>Rs.399/-</td>
 <td>Rs.499/-</td>
 </tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Mattress variant" class="variant-select"><option data-price="199" value="Standard • 3 × 6 (ft)">Standard • 3 × 6 (ft) — Rs.199/-</option><option data-price="299" value="Standard • 5 × 6 (ft)">Standard • 5 × 6 (ft) — Rs.299/-</option><option data-price="349" value="Standard • 6 × 6 (ft)">Standard • 6 × 6 (ft) — Rs.349/-</option><option data-price="249" value="Premium • 3 × 6 (ft)">Premium • 3 × 6 (ft) — Rs.249/-</option><option data-price="349" value="Premium • 5 × 6 (ft)">Premium • 5 × 6 (ft) — Rs.349/-</option><option data-price="449" value="Premium • 6 × 6 (ft)">Premium • 6 × 6 (ft) — Rs.449/-</option><option data-price="299" value="Elite • 3 × 6 (ft)">Elite • 3 × 6 (ft) — Rs.299/-</option><option data-price="449" value="Elite • 5 × 6 (ft)">Elite • 5 × 6 (ft) — Rs.449/-</option><option data-price="499" value="Elite • 6 × 6 (ft)">Elite • 6 × 6 (ft) — Rs.499/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Mattress" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Mattress variant" class="variant-select"><option data-price="199" value="Standard 4 inches • 3 × 6 (ft)">Standard 4 inches • 3 × 6 (ft) — Rs.199/-</option><option data-price="299" value="Standard 4 inches • 5 × 6 (ft)">Standard 4 inches • 5 × 6 (ft) — Rs.299/-</option><option data-price="349" value="Standard 4 inches • 6 × 6 (ft)">Standard 4 inches • 6 × 6 (ft) — Rs.349/-</option><option data-price="299" value="Premium 5 inches • 3 × 6 (ft)">Premium 5 inches • 3 × 6 (ft) — Rs.299/-</option><option data-price="399" value="Premium 5 inches • 5 × 6 (ft)">Premium 5 inches • 5 × 6 (ft) — Rs.399/-</option><option data-price="499" value="Premium 5 inches • 6 × 6 (ft)">Premium 5 inches • 6 × 6 (ft) — Rs.499/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Mattress" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
 <div class="image-gallery">
@@ -651,7 +623,7 @@ body {
 <tr><td>1.25 × 1.25 (ft)</td><td>Rs.149/-</td></tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Bedside Table variant" class="variant-select"><option data-price="149" value="1.25 × 1.25 (ft)">1.25 × 1.25 (ft) — Rs.149/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Bedside Table" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Bedside Table" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Bedside Table variant" class="variant-select"><option data-price="149" value="1.25 × 1.25 (ft)">1.25 × 1.25 (ft) — Rs.149/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Bedside Table" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
 <div class="dots-container">
@@ -671,7 +643,7 @@ body {
 <tr><td>3 Door</td><td>3 × 3 (ft)</td><td>Rs.349/-</td></tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Small Almirah or Shoe Rack variant" class="variant-select"><option data-price="249" value="2 Door • 2 × 3 (ft)">2 Door • 2 × 3 (ft) — Rs.249/-</option><option data-price="349" value="3 Door • 3 × 3 (ft)">3 Door • 3 × 3 (ft) — Rs.349/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Small Almirah or Shoe Rack" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Small Almirah or Shoe Rack" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Small Almirah or Shoe Rack variant" class="variant-select"><option data-price="249" value="2 Door • 2 × 3 (ft)">2 Door • 2 × 3 (ft) — Rs.249/-</option><option data-price="349" value="3 Door • 3 × 3 (ft)">3 Door • 3 × 3 (ft) — Rs.349/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Small Almirah or Shoe Rack" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
 <div class="image-gallery gallery-60">
@@ -685,7 +657,7 @@ body {
 <tr><td>3 × 6 (ft)</td><td>Rs.399/-</td></tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Wooden Single Bed With Storage variant" class="variant-select"><option data-price="399" value="3 × 6 (ft)">3 × 6 (ft) — Rs.399/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Wooden Single Bed With Storage" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Wooden Single Bed With Storage" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Wooden Single Bed With Storage variant" class="variant-select"><option data-price="399" value="3 × 6 (ft)">3 × 6 (ft) — Rs.399/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Wooden Single Bed With Storage" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
 <div class="dots-container">
@@ -705,7 +677,7 @@ body {
 <tr><td>2.5 × 6.15 (ft)</td><td>Rs.399/-</td></tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select 2 Door Almirah with Mirror variant" class="variant-select"><option data-price="349" value="2 × 6.15 (ft)">2 × 6.15 (ft) — Rs.349/-</option><option data-price="399" value="2.5 × 6.15 (ft)">2.5 × 6.15 (ft) — Rs.399/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for 2 Door Almirah with Mirror" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="2 Door Almirah with Mirror" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select 2 Door Almirah with Mirror variant" class="variant-select"><option data-price="349" value="2 × 6.15 (ft)">2 × 6.15 (ft) — Rs.349/-</option><option data-price="399" value="2.5 × 6.15 (ft)">2.5 × 6.15 (ft) — Rs.399/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="2 Door Almirah with Mirror" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
 <div class="dots-container">
@@ -727,29 +699,7 @@ body {
 <tr><td>Premium</td><td>2 × 6.5 (ft)</td><td>Rs.399/-</td></tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Dressing Table variant" class="variant-select"><option data-price="299" value="Classic • 1.5 × 6.5 (ft)">Classic • 1.5 × 6.5 (ft) — Rs.299/-</option><option data-price="399" value="Premium • 2 × 6.5 (ft)">Premium • 2 × 6.5 (ft) — Rs.399/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Dressing Table" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Dressing Table" type="button">Add to cart</button></div></div></div>
-</section>
-<section class="product-card furniture-item">
-<div class="dots-container">
-<span class="dot active"></span>
-<span class="dot"></span>
-<span class="dot"></span>
-</div>
-<div class="image-gallery gallery-60">
-<img decoding="async" loading="lazy" alt="Crockery" width="815" height="1147" src="crockery-815.webp" srcset="crockery-460.webp 460w, crockery-815.webp 815w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-<img decoding="async" loading="lazy" alt="Crockery Drawer" width="788" height="1142" src="crockery-drawer-788.webp" srcset="crockery-drawer-447.webp 447w, crockery-drawer-788.webp 788w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-<img decoding="async" loading="lazy" alt="Crockery Drawer Open" width="813" height="1142" src="crockery-drawer-open-813.webp" srcset="crockery-drawer-open-461.webp 461w, crockery-drawer-open-813.webp 813w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Crockery Cabinet or Multi Purpose Almirah</h2>
-<table class="price-table">
-<thead><tr><th>Variant</th><th>Size</th><th>Rent</th></tr></thead>
-<tbody>
-<tr><td>Classic</td><td>2.5 × 6.15 (ft)</td><td>Rs.449/-</td></tr>
-<tr><td>Premium</td><td>2.5 × 6.15 (ft)</td><td>Rs.499/-</td></tr>
-</tbody>
-</table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Crockery Cabinet or Multi Purpose Almirah variant" class="variant-select"><option data-price="449" value="Classic • 2.5 × 6.15 (ft)">Classic • 2.5 × 6.15 (ft) — Rs.449/-</option><option data-price="499" value="Premium • 2.5 × 6.15 (ft)">Premium • 2.5 × 6.15 (ft) — Rs.499/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Crockery Cabinet or Multi Purpose Almirah" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Crockery Cabinet or Multi Purpose Almirah" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Dressing Table variant" class="variant-select"><option data-price="299" value="Classic • 1.5 × 6.5 (ft)">Classic • 1.5 × 6.5 (ft) — Rs.299/-</option><option data-price="399" value="Premium • 2 × 6.5 (ft)">Premium • 2 × 6.5 (ft) — Rs.399/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Dressing Table" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
 <div class="dots-container">
@@ -784,7 +734,7 @@ body {
 </div>
 <div class="info-panel">
 <h2 class="title">Table</h2><table class="price-table"><thead><tr><th>Size</th><th>Height</th><th>Rent</th></tr></thead><tbody><tr><td>2 × 3 (ft)</td><td>2.5 ft</td><td>Rs.149/-</td></tr><tr><td>2.5 × 4 (ft)</td><td>2.5 ft</td><td>Rs.199/-</td></tr></tbody></table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Table variant" class="variant-select"><option data-price="149" value="2 × 3 (ft) • 2.5 ft">2 × 3 (ft) • 2.5 ft — Rs.149/-</option><option data-price="199" value="2.5 × 4 (ft) • 2.5 ft">2.5 × 4 (ft) • 2.5 ft — Rs.199/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Table" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Table" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Table variant" class="variant-select"><option data-price="149" value="2 × 3 (ft) • 2.5 ft">2 × 3 (ft) • 2.5 ft — Rs.149/-</option><option data-price="199" value="2.5 × 4 (ft) • 2.5 ft">2.5 × 4 (ft) • 2.5 ft — Rs.199/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Table" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
 <div class="dots-container">
@@ -804,61 +754,7 @@ body {
 <tr><td>Both Side Storage</td><td>2 × 4 (ft)</td><td>2.5 ft</td><td>Rs.299/-</td></tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Computer Table variant" class="variant-select"><option data-price="249" value="One Side Storage • 2 × 3 (ft) • 2.5 ft">One Side Storage • 2 × 3 (ft) • 2.5 ft — Rs.249/-</option><option data-price="299" value="Both Side Storage • 2 × 4 (ft) • 2.5 ft">Both Side Storage • 2 × 4 (ft) • 2.5 ft — Rs.299/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Computer Table" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Computer Table" type="button">Add to cart</button></div></div></div>
-</section>
-<section class="product-card furniture-item">
-<div class="dots-container">
-<span class="dot active"></span>
-<span class="dot"></span>
-</div>
-<div class="image-gallery gallery-60">
-<img decoding="async" loading="lazy" alt="Coffee Table 1" width="1147" height="752" src="coffee-table-1-960.webp" srcset="coffee-table-1-480.webp 480w, coffee-table-1-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-<img decoding="async" loading="lazy" alt="Coffee Table2" width="936" height="664" src="coffee-table2-936.webp" srcset="coffee-table2-480.webp 480w, coffee-table2-936.webp 936w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Coffee Table</h2>
-<table class="price-table">
-<thead><tr><th>Variant</th><th>Size</th><th>Height</th><th>Rent</th></tr></thead>
-<tbody>
-<tr><td>Essential</td><td>1.5 × 2.5 (ft)</td><td>2.5 ft</td><td>Rs.149/-</td></tr>
-<tr><td>Classic</td><td>1.5 × 2.5 (ft)</td><td>2.5 ft</td><td>Rs.199/-</td></tr>
-</tbody>
-</table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Coffee Table variant" class="variant-select"><option data-price="149" value="Essential • 1.5 × 2.5 (ft) • 2.5 ft">Essential • 1.5 × 2.5 (ft) • 2.5 ft — Rs.149/-</option><option data-price="199" value="Classic • 1.5 × 2.5 (ft) • 2.5 ft">Classic • 1.5 × 2.5 (ft) • 2.5 ft — Rs.199/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Coffee Table" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Coffee Table" type="button">Add to cart</button></div></div></div>
-</section>
-<section class="product-card furniture-item">
-<div class="dots-container">
-<span class="dot active"></span>
-<span class="dot"></span>
-</div>
-<div class="image-gallery gallery-60">
-<img decoding="async" loading="lazy" alt="Foldable Table" width="1152" height="928" src="foldable-table-960.webp" srcset="foldable-table-480.webp 480w, foldable-table-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-<img decoding="async" loading="lazy" alt="Foldable Table DD" width="1152" height="928" src="foldable-table-dd-960.webp" srcset="foldable-table-dd-480.webp 480w, foldable-table-dd-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Foldable Table</h2>
-<table class="price-table">
-<thead>
-<tr>
-<th>Variant</th>
-<th>1.5 × 2.5 (ft)</th>
-<th>2 × 3 (ft)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Standard</td>
-<td>Rs.199/-</td>
-<td>Rs.249/-</td>
-</tr>
-<tr>
-<td>Double Decker</td>
-<td>Rs.249/-</td>
-<td>Rs.299/-</td>
-</tr>
-</tbody>
-</table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Foldable Table variant" class="variant-select"><option data-price="199" value="Standard • 1.5 × 2.5 (ft)">Standard • 1.5 × 2.5 (ft) — Rs.199/-</option><option data-price="249" value="Standard • 2 × 3 (ft)">Standard • 2 × 3 (ft) — Rs.249/-</option><option data-price="249" value="Double Decker • 1.5 × 2.5 (ft)">Double Decker • 1.5 × 2.5 (ft) — Rs.249/-</option><option data-price="299" value="Double Decker • 2 × 3 (ft)">Double Decker • 2 × 3 (ft) — Rs.299/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Foldable Table" class="color-select"><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Foldable Table" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Computer Table variant" class="variant-select"><option data-price="249" value="One Side Storage • 2 × 3 (ft) • 2.5 ft">One Side Storage • 2 × 3 (ft) • 2.5 ft — Rs.249/-</option><option data-price="299" value="Both Side Storage • 2 × 4 (ft) • 2.5 ft">Both Side Storage • 2 × 4 (ft) • 2.5 ft — Rs.299/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Computer Table" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
 <div class="image-gallery gallery-60">
@@ -884,20 +780,14 @@ body {
 </tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Wooden Double Bed With Storage variant" class="variant-select"><option data-price="799" value="5 × 6 (ft)">5 × 6 (ft) — Rs.799/-</option><option data-price="899" value="6 × 6 (ft)">6 × 6 (ft) — Rs.899/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for Wooden Double Bed With Storage" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Wooden Double Bed With Storage" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Wooden Double Bed With Storage variant" class="variant-select"><option data-price="799" value="5 × 6 (ft)">5 × 6 (ft) — Rs.799/-</option><option data-price="899" value="6 × 6 (ft)">6 × 6 (ft) — Rs.899/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Wooden Double Bed With Storage" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
-<div class="dots-container">
-<span class="dot active"></span>
-<span class="dot"></span>
-</div>
 <div class="image-gallery gallery-60">
 <img decoding="async" loading="lazy" alt="Sofa Set" width="687" height="414" src="sofa-set-687.webp" srcset="sofa-set-480.webp 480w, sofa-set-687.webp 687w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-<img decoding="async" loading="lazy" alt="Sofa Color" width="1294" height="693" src="sofa-color-960.webp" srcset="sofa-color-480.webp 480w, sofa-color-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
 </div>
 <div class="info-panel">
 <h2 class="title">Sofa Set and Table</h2>
-<p class="desc">Swipe to the next image for sofa colors, then enter your chosen color code (1–10) below.</p>
 <table class="price-table">
 <thead><tr><th>Variant</th><th>Rent</th></tr></thead>
 <tbody>
@@ -907,7 +797,7 @@ body {
 <tr><td>Center Table</td><td>Rs.149/-</td></tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Sofa Set and Table variant" class="variant-select"><option data-price="499" value="2 Seater Sofa">2 Seater Sofa — Rs.499/-</option><option data-price="699" value="3 Seater Sofa">3 Seater Sofa — Rs.699/-</option><option data-price="999" value="5 Seater Sofa">5 Seater Sofa — Rs.999/-</option><option data-price="149" value="Center Table">Center Table — Rs.149/-</option></select><div class="product-option-field sofa-code-field"><label class="cart-label">Sofa color code (1–10) — swipe to next image to see colors</label><input aria-label="Sofa color code from 1 to 10" class="sofa-code-input" inputmode="numeric" max="10" min="1" placeholder="Enter color code: 1 to 10" step="1" type="number"/></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Sofa Set and Table" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Sofa Set and Table variant" class="variant-select"><option data-price="499" value="2 Seater Sofa">2 Seater Sofa — Rs.499/-</option><option data-price="699" value="3 Seater Sofa">3 Seater Sofa — Rs.699/-</option><option data-price="999" value="5 Seater Sofa">5 Seater Sofa — Rs.999/-</option><option data-price="149" value="Center Table">Center Table — Rs.149/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Sofa Set and Table" type="button">Add to cart</button></div></div></div>
 </section>
 <section class="product-card furniture-item">
 <div class="image-gallery gallery-60">
@@ -922,100 +812,7 @@ body {
 <tr><td>6 ft</td><td>Rs.499/-</td></tr>
 </tbody>
 </table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select TV Unit variant" class="variant-select"><option data-price="399" value="5 ft">5 ft — Rs.399/-</option><option data-price="499" value="6 ft">6 ft — Rs.499/-</option></select><div class="product-option-field"><label class="cart-label">Choose color</label><select aria-label="Choose color for TV Unit" class="color-select"><option value="White">White</option><option value="Wenge">Wenge</option><option value="Walnut">Walnut</option><option value="Wooden">Wooden</option></select></div><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="TV Unit" type="button">Add to cart</button></div></div></div>
-</section>
-<!-- ==================== ELECTRONICS ITEMS ==================== -->
-<section class="product-card electronics-item hidden">
-<div class="image-gallery gallery-60">
-<img decoding="async" loading="lazy" alt="Monitor" width="1023" height="922" src="monitor-960.webp" srcset="monitor-480.webp 480w, monitor-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Monitor Full HD</h2><table class="price-table"><thead><tr><th>Size</th><th>Resolution</th><th>Rent</th></tr></thead><tbody><tr><td>24 Inch</td><td>Full HD</td><td>Rs.599/-</td></tr></tbody></table>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Monitor Full HD variant" class="variant-select"><option data-price="599" value="24 Inch • Full HD">24 Inch • Full HD — Rs.599/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Monitor Full HD" type="button">Add to cart</button></div></div></div>
-</section>
-<section class="product-card electronics-item hidden">
-<div class="dots-container">
-<span class="dot active"></span>
-<span class="dot"></span>
-<span class="dot"></span>
-<span class="dot"></span>
-</div>
-<div class="image-gallery gallery-60">
-<img decoding="async" loading="lazy" alt="Fridge 1" width="691" height="1255" src="fridge-1-691.webp" srcset="fridge-1-357.webp 357w, fridge-1-691.webp 691w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-<img decoding="async" loading="lazy" alt="Fridge 2" width="833" height="1147" src="fridge-2-833.webp" srcset="fridge-2-471.webp 471w, fridge-2-833.webp 833w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-<img decoding="async" loading="lazy" alt="DD Fridge1" width="914" height="1721" src="dd-fridge1-688.webp" srcset="dd-fridge1-344.webp 344w, dd-fridge1-688.webp 688w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-<img decoding="async" loading="lazy" alt="DD Fridge2" width="914" height="1721" src="dd-fridge2-688.webp" srcset="dd-fridge2-344.webp 344w, dd-fridge2-688.webp 688w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Refrigerator or Fridge</h2><br/>
-<table class="price-table">
-<thead>
-<tr>
-<th>Variant</th>
-<th>Capacity</th>
-<th>Rent</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Single Door</td>
-<td>185 Litre</td>
-<td>Rs.599/-</td>
-</tr>
-<tr>
-<td>Double Door</td>
-<td>245 Litre</td>
-<td>Rs.1199/-</td>
-</tr>
-</tbody>
-</table>
-<p class="desc">
-                Repair &amp; Maintenance — Absolutely Free From Our Side
-            </p>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Refrigerator or Fridge variant" class="variant-select"><option data-price="599" value="Single Door • 185 Litre">Single Door • 185 Litre — Rs.599/-</option><option data-price="1199" value="Double Door • 245 Litre">Double Door • 245 Litre — Rs.1199/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Refrigerator or Fridge" type="button">Add to cart</button></div></div></div>
-</section>
-<section class="product-card electronics-item hidden">
-<div class="image-gallery gallery-60">
-<img decoding="async" loading="lazy" alt="Washing Machine" width="658" height="1024" src="washing-machine-658.webp" srcset="washing-machine-416.webp 416w, washing-machine-658.webp 658w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Fully Automatic Washing Machine Top Loaded</h2><table class="price-table"><thead><tr><th>Capacity</th><th>Type</th><th>Rent</th></tr></thead><tbody><tr><td>6–7 Kg</td><td>Fully Automatic Top Load</td><td>Rs.649/-</td></tr></tbody></table>
-<p class="desc">
-                Installation | Repair &amp; Maintenance — Absolutely Free From Our Side
-            </p>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Fully Automatic Washing Machine Top Loaded variant" class="variant-select"><option data-price="649" value="6–7 Kg • Fully Automatic Top Load">6–7 Kg • Fully Automatic Top Load — Rs.649/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Fully Automatic Washing Machine Top Loaded" type="button">Add to cart</button></div></div></div>
-</section>
-<section class="product-card electronics-item hidden">
-<div class="image-gallery gallery-60">
-<img decoding="async" loading="lazy" alt="Television" width="606" height="588" src="television-606.webp" srcset="television-480.webp 480w, television-606.webp 606w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Television</h2><br/>
-<table class="price-table">
-<thead>
-<tr>
-<th>Size</th>
-<th>Ultra HD</th>
-<th>LED</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>43 Inch</td>
-<td>Rs.1299/-</td>
-<td>Rs.1499/-</td>
-</tr>
-<tr>
-<td>55 Inch</td>
-<td>Rs.1799/-</td>
-<td>Rs.1999/-</td>
-</tr>
-</tbody>
-</table>
-<p class="desc">
-                Installation | Repair &amp; Maintenance — Absolutely Free From Our Side
-            </p>
-<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select Television variant" class="variant-select"><option data-price="1299" value="43 Inch • Ultra HD">43 Inch • Ultra HD — Rs.1299/-</option><option data-price="1499" value="43 Inch • LED">43 Inch • LED — Rs.1499/-</option><option data-price="1799" value="55 Inch • Ultra HD">55 Inch • Ultra HD — Rs.1799/-</option><option data-price="1999" value="55 Inch • LED">55 Inch • LED — Rs.1999/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="Television" type="button">Add to cart</button></div></div></div>
+<div class="add-to-cart-panel"><label class="cart-label">Select variant</label><select aria-label="Select TV Unit variant" class="variant-select"><option data-price="399" value="5 ft">5 ft — Rs.399/-</option><option data-price="499" value="6 ft">6 ft — Rs.499/-</option></select><div class="cart-controls"><label class="qty-label">Qty</label><input aria-label="Quantity" class="qty-input" inputmode="numeric" max="999" min="1" type="number" value="1"/><button class="add-cart-btn" data-product="TV Unit" type="button">Add to cart</button></div></div></div>
 </section>
 </div>
 <script>
@@ -1070,66 +867,6 @@ document.querySelectorAll('.image-gallery').forEach(gallery => {
             });
         }
     });
-});
-
-
-/* ==================== CATEGORY SWITCHING ==================== */
-
-const categoryTabs = document.querySelectorAll('.category-tab');
-
-const furnitureItems =
-    document.querySelectorAll('.furniture-item');
-
-const electronicsItems =
-    document.querySelectorAll('.electronics-item');
-
-
-categoryTabs.forEach(tab => {
-
-    tab.addEventListener('click', () => {
-
-        const category = tab.dataset.category;
-
-
-        categoryTabs.forEach(item => {
-            item.classList.remove('active');
-        });
-
-        tab.classList.add('active');
-
-
-        furnitureItems.forEach(item => {
-
-            item.classList.toggle(
-                'hidden',
-                category !== 'furniture'
-            );
-
-        });
-
-
-        electronicsItems.forEach(item => {
-
-            item.classList.toggle(
-                'hidden',
-                category !== 'electronics'
-            );
-
-        });
-
-
-        window.scrollTo({
-
-            top:
-                document.querySelector('.category-tabs').offsetTop
-                - 80,
-
-            behavior: 'smooth'
-
-        });
-
-    });
-
 });
 
 
@@ -1300,7 +1037,7 @@ document.querySelectorAll('.product-card').forEach(card => {
 <script>
 /* MoSu Furniture — standalone cart, validation, proper tables and PDF download.
    PDF is generated in the visitor's browser without any external library. */
-const CART_KEY = 'mosu-rental-cart-v1';
+const CART_KEY = 'mosu-rental-cart-v2';
 let cart = [];
 try {
   const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
@@ -1320,7 +1057,6 @@ const saveCart = () => {
   renderCart();
 };
 
-/* Selection of product variant, colour, quantity, and optional sofa colour code. */
 document.querySelectorAll('.add-cart-btn').forEach(btn => btn.addEventListener('click', () => {
   const panel = btn.closest('.add-to-cart-panel');
   const select = panel.querySelector('.variant-select');
@@ -1328,22 +1064,8 @@ document.querySelectorAll('.add-cart-btn').forEach(btn => btn.addEventListener('
   const qty = cleanQty(panel.querySelector('.qty-input').value);
   const product = btn.dataset.product;
   const price = Number(option.dataset.price);
-  const colorSelect = panel.querySelector('.color-select');
-  const sofaCodeInput = panel.querySelector('.sofa-code-input');
   let variant = option.value;
 
-  if (colorSelect) variant += ' | Color: ' + colorSelect.value;
-  if (sofaCodeInput) {
-    const raw = sofaCodeInput.value.trim();
-    if (!/^(10|[1-9])$/.test(raw)) {
-      sofaCodeInput.setCustomValidity('Enter a sofa color code from 1 to 10.');
-      sofaCodeInput.reportValidity();
-      sofaCodeInput.focus();
-      return;
-    }
-    sofaCodeInput.setCustomValidity('');
-    variant += ' | Sofa color code: ' + raw;
-  }
   if (!Number.isFinite(price) || price < 0) return;
 
   const found = cart.find(x => x.product === product && x.variant === variant && x.price === price);
@@ -1354,9 +1076,6 @@ document.querySelectorAll('.add-cart-btn').forEach(btn => btn.addEventListener('
   setTimeout(() => { btn.textContent = 'Add to cart'; }, 1100);
 }));
 
-document.querySelectorAll('.sofa-code-input').forEach(input => {
-  input.addEventListener('input', () => input.setCustomValidity(''));
-});
 
 function makeCell(className, content, tag = 'td') {
   const el = document.createElement(tag);
@@ -1480,7 +1199,7 @@ function buildPrintableSummary(customer) {
   table.className = 'print-order-table';
   const thead = document.createElement('thead');
   const headRow = document.createElement('tr');
-  ['#', 'Product', 'Variant / Colour', 'Qty', 'Unit Rent', 'Amount'].forEach(t => printElement('th', t, headRow));
+  ['#', 'Product', 'Variant', 'Qty', 'Unit Rent', 'Amount'].forEach(t => printElement('th', t, headRow));
   thead.appendChild(headRow); table.appendChild(thead);
   const body = document.createElement('tbody');
   cart.forEach((x, i) => {
@@ -1500,7 +1219,7 @@ const PDF_HEIGHT = 1754;
 const PDF_MARGIN = 60;
 const PDF_RIGHT = PDF_WIDTH - PDF_MARGIN;
 const PDF_COL_WIDTHS = [49, 284, 345, 82, 165, 195]; // sum = 1120
-const PDF_COL_LABELS = ['#', 'Product', 'Variant / Colour', 'Qty', 'Unit Rent', 'Amount'];
+const PDF_COL_LABELS = ['#', 'Product', 'Variant', 'Qty', 'Unit Rent', 'Amount'];
 
 function textLines(ctx, text, maxWidth) {
   const paragraphs = String(text).split(/\r?\n/);
