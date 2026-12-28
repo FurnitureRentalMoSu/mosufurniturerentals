@@ -4,6 +4,9 @@
 <head>
 <title>MoSu Rental | Furniture &amp; Mattresses</title>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tiznqq18vU2/SEJYomXzSKh6YaxiDGmwsqPHpChuwBQ=' 'sha256-T3V8EX+R2jkmLMTZn3hnG6Gs4GWtxXGsUsjniDBMq6U='; style-src 'sha256-vi4VsGK3DGzo5xT7fX4Lis0GKXNTb2wHmZqVa5Jlwxs=' 'sha256-H9te9ClawWt+ZN7NeMxUrO3SvDdlj8jj+amo+TEcr+Q=' 'sha256-tGVGWfbz68MozIyzQJz4mHySomT75EWskYqkJx1BEsY=' 'sha256-bmhxPG0EgweIqfVhP0+8/eWwtylmzBjsH/+69VH3uB0=' 'sha256-YJeRiQ6mJ6KxjwrK3bq3ZA795xKzGUk3tjF4GWSjzmE='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- Recalculate the CSP hashes after editing script or style blocks. -->
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <style>
 :root {
@@ -674,6 +677,12 @@ html{scroll-padding:75px 0 95px}
 .rental-info ul{padding:0 19px 18px 37px}
 .rental-info details li:last-child{grid-column:auto}
 @media(hover:hover){.rental-info summary:hover{background:#fcf8f3}}
+
+#cart-floating svg{vertical-align:-4px;margin-right:6px}
+.privacy-note{font-size:13px;line-height:1.5;color:#524637;margin:10px 0}
+#pdf-status{color:#17564c;font-size:14px;font-weight:600;line-height:1.4}
+#pdf-status:empty{display:none}
+#pdf-download:disabled{opacity:.55;cursor:default}
 </style></head>
 <body>
 <header class="header">
@@ -1117,15 +1126,16 @@ document.querySelectorAll('.product-card').forEach(card => {
 });
 
 </script>
-<button aria-label="Open rental cart" id="cart-floating" type="button" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>View Cart <span id="cart-count">0</span><span id="cart-amount"></span></button>
+<button aria-label="Open rental cart" id="cart-floating" type="button" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>View Cart <span id="cart-count">0</span><span id="cart-amount"></span></button>
 <div class="cart-modal" hidden id="cart-modal">
   <div aria-labelledby="cart-heading" aria-modal="true" class="cart-dialog" role="dialog">
     <div class="cart-heading-row"><h2 id="cart-heading">Your Rental Order Summary</h2><button aria-label="Close cart" id="cart-close" type="button">✕</button></div>
-    <form class="customer-fields" id="customer-form" novalidate>
-      <label>Name <span class="required-star">*</span><input id="customer-name" name="name" type="text" placeholder="Enter full name" autocomplete="name" maxlength="100" required/></label>
-      <label>Phone <span class="required-star">*</span><input id="customer-phone" name="phone" type="tel" inputmode="tel" placeholder="Enter mobile number" autocomplete="tel" maxlength="18" required/></label>
-      <label class="address-field">Delivery Address <span class="required-star">*</span><textarea id="customer-address" name="address" placeholder="Flat / building, street, area, city and PIN code" autocomplete="street-address" rows="3" maxlength="500" required></textarea></label>
-    </form>
+    <p class="privacy-note">Your name, phone and address go into the PDF on this device. Share it only with MoSu. These fields clear when you close the cart or start a download.</p>
+    <div class="customer-fields" id="customer-form" role="group" aria-label="Customer details">
+      <label>Name <span class="required-star">*</span><input id="customer-name" type="text" placeholder="Enter full name" autocomplete="off" spellcheck="false" maxlength="100" required/></label>
+      <label>Phone <span class="required-star">*</span><input id="customer-phone" type="tel" inputmode="tel" placeholder="Enter mobile number" autocomplete="off" spellcheck="false" maxlength="18" required/></label>
+      <label class="address-field">Delivery Address <span class="required-star">*</span><textarea id="customer-address" placeholder="Flat / building, street, area, city and PIN code" autocomplete="off" spellcheck="false" rows="3" maxlength="500" required></textarea></label>
+    </div>
     <h3 class="cart-section-title">Selected Items</h3>
     <div class="cart-table-wrap" role="region" aria-label="Selected rental items table" tabindex="0">
       <table class="cart-table">
@@ -1137,7 +1147,8 @@ document.querySelectorAll('.product-card').forEach(card => {
     <div class="cart-actions">
       <div class="download-order-section">
         <button id="pdf-download" type="button">Download PDF</button>
-        <p class="download-instruction">After downloading, send this PDF to WhatsApp No: <strong>8727805793</strong> for placing an order.</p>
+        <p id="pdf-status" role="status" aria-live="polite"></p>
+        <p class="download-instruction">Send the PDF to MoSu on WhatsApp at <strong>8727805793</strong>. We’ll confirm the price and availability before booking.</p>
       </div>
       <button id="clear-cart" type="button">Clear Cart</button>
     </div>
@@ -1145,47 +1156,97 @@ document.querySelectorAll('.product-card').forEach(card => {
 </div>
 <section id="print-summary" aria-label="Printable rental enquiry" hidden></section>
 <script>
+(() => {
+"use strict";
 /* MoSu Furniture — standalone cart, validation, proper tables and PDF download.
    PDF is generated in the visitor's browser without any external library. */
 const CART_KEY = 'mosu-rental-cart-v3';
+// Allow only published combinations. Local storage never supplies prices.
+const catalogue = new Map();
+function itemKey(product, variant) { return JSON.stringify([product, variant]); }
+for (const [product,variant,price] of [
+  ["Mattress", "Standard 5 inches • 3 × 6 (ft)", 199],
+  ["Mattress", "Standard 5 inches • 5 × 6 (ft)", 299],
+  ["Mattress", "Standard 5 inches • 6 × 6 (ft)", 349],
+  ["Mattress", "Premium 5 inches • 3 × 6 (ft)", 299],
+  ["Mattress", "Premium 5 inches • 5 × 6 (ft)", 399],
+  ["Mattress", "Premium 5 inches • 6 × 6 (ft)", 499],
+  ["Bedside Table", "1.25 × 1.25 (ft) | Color: White", 149],
+  ["Bedside Table", "1.25 × 1.25 (ft) | Color: Wooden", 149],
+  ["Small Almirah or Shoe Rack", "2 Door • 2 × 3 (ft) | Color: White", 249],
+  ["Small Almirah or Shoe Rack", "2 Door • 2 × 3 (ft) | Color: Wooden", 249],
+  ["Small Almirah or Shoe Rack", "3 Door • 3 × 3 (ft) | Color: White", 349],
+  ["Small Almirah or Shoe Rack", "3 Door • 3 × 3 (ft) | Color: Wooden", 349],
+  ["Wooden Bed With Storage", "Single • 3 × 6 (ft) | Color: White", 399],
+  ["Wooden Bed With Storage", "Single • 3 × 6 (ft) | Color: Wooden", 399],
+  ["Wooden Bed With Storage", "Queen • 5 × 6 (ft) | Color: White", 799],
+  ["Wooden Bed With Storage", "Queen • 5 × 6 (ft) | Color: Wooden", 799],
+  ["Wooden Bed With Storage", "King • 6 × 6 (ft) | Color: White", 899],
+  ["Wooden Bed With Storage", "King • 6 × 6 (ft) | Color: Wooden", 899],
+  ["2 Door Almirah with Mirror", "2 × 6.15 (ft) | Color: White", 349],
+  ["2 Door Almirah with Mirror", "2 × 6.15 (ft) | Color: Wooden", 349],
+  ["2 Door Almirah with Mirror", "2.5 × 6.15 (ft) | Color: White", 399],
+  ["2 Door Almirah with Mirror", "2.5 × 6.15 (ft) | Color: Wooden", 399],
+  ["Dressing Table", "Classic • 1.5 × 6.5 (ft) | Color: White", 299],
+  ["Dressing Table", "Classic • 1.5 × 6.5 (ft) | Color: Wooden", 299],
+  ["Office Chair", "Mid Back", 199],
+  ["Office Chair", "High Back", 299],
+  ["Table", "2 × 3 (ft) • 2.5 ft | Color: White", 149],
+  ["Table", "2 × 3 (ft) • 2.5 ft | Color: Wooden", 149],
+  ["Table", "2.5 × 4 (ft) • 2.5 ft | Color: White", 199],
+  ["Table", "2.5 × 4 (ft) • 2.5 ft | Color: Wooden", 199],
+  ["Computer Table", "One Side Storage • 2 × 3 (ft) • 2.5 ft | Color: White", 299],
+  ["Computer Table", "One Side Storage • 2 × 3 (ft) • 2.5 ft | Color: Wooden", 299],
+  ["Computer Table", "Both Side Storage • 2 × 4 (ft) • 2.5 ft | Color: White", 349],
+  ["Computer Table", "Both Side Storage • 2 × 4 (ft) • 2.5 ft | Color: Wooden", 349],
+  ["TV Unit", "5 ft | Color: White", 399],
+  ["TV Unit", "5 ft | Color: Wooden", 399],
+  ["TV Unit", "6 ft | Color: White", 499],
+  ["TV Unit", "6 ft | Color: Wooden", 499]
+]) catalogue.set(itemKey(product,variant), Object.freeze({product, variant, price}));
+
+function validatedCart(rows) {
+  if (!Array.isArray(rows) || rows.length > 128) return [];
+  const lines = new Map();
+  for (const row of rows) {
+    if (!row || !Number.isInteger(row.qty) || row.qty < 1 || row.qty > 999 ||
+        typeof row.product !== 'string' || typeof row.variant !== 'string' ||
+        row.product.length > 100 || row.variant.length > 200) continue;
+    let {product, variant} = row;
+    if (product === 'Black Office Chair') product = 'Office Chair';
+    if (product === 'Mattress') {
+      variant = variant.replace(/^Standard 4(?= inches)/,'Standard 5').replace(/ \| Color: (White|Wooden)$/,'');
+    }
+    if (/^Wooden (Single|Double) Bed With Storage$/.test(product)) {
+      const size = {'3':'Single','5':'Queen','6':'King'}[variant[0]];
+      product = 'Wooden Bed With Storage';
+      variant = size + ' • ' + variant;
+    }
+    const key = itemKey(product,variant);
+    const entry = catalogue.get(key);
+    if (!entry) continue;
+    const existing = lines.get(key);
+    if (existing) existing.qty = Math.min(999,existing.qty+row.qty);
+    else lines.set(key,{...entry,qty:row.qty});
+  }
+  return [...lines.values()];
+}
 let cart = [];
 try {
-  const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-  if (Array.isArray(saved)) {
-    cart = saved.filter(x => x && typeof x.product === 'string' &&
-      typeof x.variant === 'string' && Number.isFinite(x.price) &&
-      x.price >= 0 && Number.isInteger(x.qty) && x.qty > 0);
-    // Keep saved cart items consistent with current product names.
-    for (const item of cart) {
-      if (/^Black Office Chair$/.test(item.product)) item.product = 'Office Chair';
-      if (item.product === 'Mattress') item.variant = item.variant.replace(/^Standard 4(?= inches)/, 'Standard 5');
-      if (!/^Wooden (Single|Double) Bed With Storage$/.test(item.product)) continue;
-      const size = {'3':'Single', '5':'Queen', '6':'King'}[item.variant.charAt(0)];
-      if (size) {
-        item.product = 'Wooden Bed With Storage';
-        item.variant = size + ' • ' + item.variant;
-      }
-    }
-    // Older orders included a color on mattresses. Keep sizes and quantities.
-    const beds = new Map();
-    cart = cart.filter(item => {
-      if (item.product !== 'Mattress') return true;
-      item.variant = item.variant.split(' | Color: ')[0];
-      const key = item.variant + '/' + item.price;
-      if (!beds.has(key)) { beds.set(key, item); return true; }
-      const old = beds.get(key);
-      old.qty = Math.min(999, old.qty + item.qty);
-      return false;
-    });
-  }
-} catch (e) { /* local storage may be unavailable */ }
+  const raw = localStorage.getItem(CART_KEY);
+  if (raw && raw.length <= 65536) cart = validatedCart(JSON.parse(raw));
+} catch (e) { /* Browsing with disabled or unreadable storage still works. */ }
 
 const modal = document.getElementById('cart-modal');
 const money = n => '₹' + Number(n).toLocaleString('en-IN');
 const cleanQty = n => Math.min(999, Math.max(1, Math.floor(Number(n) || 1)));
 const totalRent = () => cart.reduce((sum, x) => sum + x.price * x.qty, 0);
 const saveCart = () => {
-  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+  cart = validatedCart(cart);
+  try {
+    if (cart.length) localStorage.setItem(CART_KEY, JSON.stringify(cart.map(({product,variant,qty}) => ({product,variant,qty}))));
+    else localStorage.removeItem(CART_KEY);
+  } catch (e) { /* Continue in memory if storage is disabled. */ }
   renderCart();
 };
 
@@ -1194,6 +1255,12 @@ document.querySelectorAll('.add-to-cart-panel').forEach(panel => {
   const input = panel.querySelector('.qty-input');
   const [minus, plus] = panel.querySelectorAll('[data-step]');
   const needsColor = !!panel.querySelector('.finish');
+  function selectedLine(option) {
+    if (!option) return null;
+    const color = panel.querySelector('.finish:checked');
+    const variant = option.value + (color ? ' | Color: ' + color.value : '');
+    return catalogue.get(itemKey(btn.dataset.product, variant));
+  }
   const selected = () => panel.querySelector('.variant:checked, .variant[type="hidden"]');
   let timer;
   function update() {
@@ -1203,12 +1270,13 @@ document.querySelectorAll('.add-to-cart-panel').forEach(panel => {
     plus.disabled = qty >= 999;
     const choice = selected();
     const needsFinish = needsColor && !panel.querySelector('.finish:checked');
-    btn.disabled = !choice || needsFinish;
+    const line = selectedLine(choice);
+    btn.disabled = !line || needsFinish;
     if (!choice) {
       btn.textContent = panel.querySelector('.mattress-options') ? 'Choose a mattress' :
         btn.dataset.product === 'Wooden Bed With Storage' ? 'Choose a size' : 'Choose an option';
     } else {
-      btn.textContent = needsFinish ? 'Choose a color' : 'Add to cart · ' + money(qty * Number(choice.dataset.price));
+      btn.textContent = needsFinish ? 'Choose a color' : line ? 'Add to cart · ' + money(qty * line.price) : 'Check selection';
     }
   }
   panel.addEventListener('input', update);
@@ -1227,13 +1295,9 @@ document.querySelectorAll('.add-to-cart-panel').forEach(panel => {
     if (!option || (needsColor && !panel.querySelector('.finish:checked'))) return;
     const qty = cleanQty(input.value);
     input.value = qty;
-    const product = btn.dataset.product;
-    const price = Number(option.dataset.price);
-    const color = panel.querySelector('.finish:checked');
-    const variant = option.value + (color ? ' | Color: ' + color.value : '');
-    const found = cart.find(x => x.product === product && x.variant === variant && x.price === price);
-    if (found) found.qty = Math.min(999, found.qty + qty);
-    else cart.push({ product, variant, price, qty });
+    const line = selectedLine(option);
+    if (!line) return;
+    cart.push({...line,qty});
     saveCart();
     clearTimeout(timer);
     btn.textContent = '✓ Added to cart';
@@ -1250,6 +1314,8 @@ function makeCell(className, content, tag = 'td') {
 }
 function renderCart() {
   const floating = document.getElementById('cart-floating');
+  document.getElementById('pdf-download').disabled = !cart.length;
+  if (!cart.length) clearCustomer();
   floating.hidden = !cart.length;
   document.getElementById('cart-amount').textContent = ' · ' + money(totalRent());
   floating.setAttribute('aria-label', 'Open rental cart, total ' + money(totalRent()));
@@ -1302,6 +1368,7 @@ function renderCart() {
 }
 
 function closeCart() {
+  clearCustomer();
   modal.hidden = true;
   document.body.style.overflow = '';
 }
@@ -1315,30 +1382,50 @@ document.getElementById('cart-close').addEventListener('click', closeCart);
 modal.addEventListener('click', e => { if (e.target === modal) closeCart(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeCart(); });
 document.getElementById('clear-cart').addEventListener('click', () => {
-  if (cart.length && confirm('Remove all selected items?')) { cart = []; saveCart(); }
+  if (cart.length && confirm('Clear your cart and contact details?')) { cart = []; saveCart(); }
 });
 
 const nameField = document.getElementById('customer-name');
 const phoneField = document.getElementById('customer-phone');
 const addressField = document.getElementById('customer-address');
-phoneField.addEventListener('input', () => phoneField.setCustomValidity(''));
-
+const status = document.getElementById('pdf-status');
+const fields = [nameField, phoneField, addressField];
+function clearPrint() {
+  const print = document.getElementById('print-summary');
+  print.hidden = true;
+  print.textContent = '';
+}
+function clearCustomer() {
+  fields.forEach(field => { field.value = ''; field.setCustomValidity(''); });
+  status.textContent = '';
+  clearPrint();
+}
+window.addEventListener('pagehide', clearCustomer);
+window.addEventListener('pageshow', event => { if (event.persisted) clearCustomer(); });
+window.addEventListener('afterprint', clearPrint);
+for (const field of fields) field.addEventListener('input', () => {
+  field.setCustomValidity('');
+  status.textContent = '';
+});
+function invalid(field, message) {
+  field.setCustomValidity(message);
+  field.focus();
+  field.reportValidity();
+  return null;
+}
 function validateOrder() {
+  cart = validatedCart(cart);
+  renderCart();
   if (!cart.length) { alert('Please add at least one item to your cart.'); return null; }
-  const name = nameField.value.trim();
-  const phone = phoneField.value.trim();
-  const address = addressField.value.trim();
-  if (!name) { nameField.value = ''; nameField.reportValidity(); nameField.focus(); return null; }
-  if (!phone) { phoneField.reportValidity(); phoneField.focus(); return null; }
-  // Accept an Indian mobile number with or without +91 country code.
-  const digits = phone.replace(/\D/g, '');
-  if (!/^(?:91)?[6-9]\d{9}$/.test(digits)) {
-    phoneField.setCustomValidity('Enter a valid 10-digit Indian mobile number (with optional +91).');
-    phoneField.reportValidity(); phoneField.focus(); return null;
-  }
-  phoneField.setCustomValidity('');
-  if (!address) { addressField.value = ''; addressField.reportValidity(); addressField.focus(); return null; }
-  return { name, phone, address };
+  fields.forEach(field => field.setCustomValidity(''));
+  const clean = field => field.value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g,' ').trim();
+  const name = clean(nameField);
+  const phone = phoneField.value.trim().replace(/[ ()-]/g,'');
+  const address = clean(addressField);
+  if (!name || name.length > 100) return invalid(nameField, 'Enter your name (up to 100 characters).');
+  if (!/^(?:\+?91)?[6-9][0-9]{9}$/.test(phone)) return invalid(phoneField, 'Enter a 10-digit Indian mobile number, with or without +91.');
+  if (!address || address.length > 500) return invalid(addressField, 'Enter a delivery address (up to 500 characters).');
+  return {name,phone,address};
 }
 
 function printElement(tag, content, parent, className) {
@@ -1354,7 +1441,7 @@ function buildPrintableSummary(customer) {
   section.textContent = '';
   section.hidden = false;
   printElement('h1', 'MoSu Furniture', section);
-  printElement('h2', 'Rental Order Summary', section);
+  printElement('h2', 'Rental enquiry — subject to confirmation', section);
   printElement('p', 'Date: ' + new Date().toLocaleDateString('en-IN'), section, 'print-meta');
   const customerTable = document.createElement('table');
   customerTable.className = 'print-customer-table';
@@ -1427,7 +1514,7 @@ function makePdfPage(pageNumber, continuation) {
   ctx.font = 'bold 47px Arial, sans-serif';
   ctx.fillText('MoSu Furniture', PDF_MARGIN, 61);
   ctx.fillStyle = '#a87950'; ctx.font = '25px Arial, sans-serif';
-  ctx.fillText(continuation ? 'RENTAL ORDER SUMMARY  ·  CONTINUED' : 'RENTAL ORDER SUMMARY', PDF_MARGIN, 128);
+  ctx.fillText(continuation ? 'RENTAL ENQUIRY  ·  CONTINUED' : 'RENTAL ENQUIRY  ·  SUBJECT TO CONFIRMATION', PDF_MARGIN, 128);
   ctx.strokeStyle = '#dec8b2'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(PDF_MARGIN, 176); ctx.lineTo(PDF_RIGHT, 176); ctx.stroke();
   return { canvas, ctx, number: pageNumber, y: 212 };
@@ -1584,35 +1671,38 @@ function createOrderPdf(customer) {
     pages.push(page); drawPdfTotal(page);
   }
   pages.forEach(p => drawPdfFooter(p, pages.length));
-  return encodePdfImages(pages);
+  try { return encodePdfImages(pages); }
+  finally { pages.forEach(p => { p.canvas.width = 0; p.canvas.height = 0; }); }
 }
-function pdfFilename(name) {
-  const clean = name.normalize('NFKD').replace(/[^a-zA-Z0-9-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 42) || 'Customer';
-  return 'MoSu_Rental_Order_' + clean + '_' + new Date().toISOString().slice(0, 10) + '.pdf';
-}
-function downloadPdf(blob, filename) {
+function downloadPdf(blob) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
-  link.href = url; link.download = filename;
-  document.body.appendChild(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 15000);
-}
-function makePdf(customer) {
-  buildPrintableSummary(customer);
-  return createOrderPdf(customer);
+  try {
+    link.href = url;
+    link.download = 'MoSu_Rental_' + new Date().toISOString().slice(0,10) + '.pdf';
+    document.body.appendChild(link);
+    link.click();
+  } finally {
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  }
 }
 document.getElementById('pdf-download').addEventListener('click', () => {
   const customer = validateOrder();
   if (!customer) return;
-  try { downloadPdf(makePdf(customer), pdfFilename(customer.name)); }
-  catch (error) {
-    console.error('PDF generation failed', error);
-    alert('PDF download failed. Please use the browser Print option and choose Save as PDF.');
-    window.print();
+  try {
+    downloadPdf(createOrderPdf(customer));
+    clearCustomer();
+    status.textContent = 'Check your downloads. Your details have been cleared from this page.';
+  } catch (error) {
+    if (!confirm('The PDF could not be created. Open Print to save it as a PDF instead?')) return;
+    try {
+      buildPrintableSummary(customer);
+      window.print();
+    } finally { clearCustomer(); }
   }
 });
-
-renderCart();
-
+saveCart();
+})();
 </script></body>
 </html>
