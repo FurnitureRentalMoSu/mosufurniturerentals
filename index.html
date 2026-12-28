@@ -657,6 +657,19 @@ html{scroll-padding:75px 0 95px}
 .sizes input:checked+span small{color:#ffebd8}
 .add-cart-btn:disabled{background:#eeeae5;color:#675f57;cursor:default;transform:none}
 @media(max-width:360px){.sizes{gap:5px}.sizes .pick{font-size:13px}}
+
+.feed .rental-info{padding:0;overflow:hidden}
+.rental-info details+details{border-top:1px solid var(--line)}
+.rental-info summary{display:flex;align-items:center;cursor:pointer;list-style:none;padding:17px 19px;color:var(--ink);font-size:16px;font-weight:650;line-height:1.35;touch-action:manipulation}
+.rental-info summary::-webkit-details-marker{display:none}
+.rental-info summary svg{width:21px;height:21px;flex:none;fill:none;stroke:#885628;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:11px}
+.rental-info summary::after{content:"";width:8px;height:8px;border:solid #80542f;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 3px 0 auto;flex:none}
+.rental-info details[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.rental-info summary:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.rental-info p{margin:0 19px 12px;color:#514439;font-size:15px;line-height:1.45}
+.rental-info ul{padding:0 19px 18px 37px}
+.rental-info details:first-child li:last-child{grid-column:auto}
+@media(hover:hover){.rental-info summary:hover{background:#fcf8f3}}
 </style></head>
 <body>
 <header class="header">
@@ -664,14 +677,33 @@ html{scroll-padding:75px 0 95px}
 </header>
 <div class="feed">
 <!-- ==================== INFO ==================== -->
-<section class="info-section">
-<ul>
-<li><strong>Deposit:</strong> No deposit for working professionals</li>
-<li><strong>Lock-in period:</strong> 3 months </li>
-<li><strong>Delivery:</strong> Charges based on delivery location</li>
-<li><strong>Delivery Time:</strong> 3–5 days</li>
-<li><strong>Maintenance &amp; Repairs:</strong> Absolutely free from our side.</li>
-</ul>
+<section class="info-section rental-info" aria-label="Rental information">
+  <details>
+    <summary>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5v6c0 5 4 8.7 8.5 10.5 4.5-1.8 8.5-5.5 8.5-10.5v-6L12 2Z"/><path d="m8 12 2.7 2.7 5.5-5.5"/></svg>
+      Our Promise
+    </summary>
+    <ul>
+      <li><strong>Lowest Price Guarantee</strong></li>
+      <li><strong>No Hidden Charges</strong></li>
+      <li><strong>Absolutely Free Maintenance &amp; Repairs, If Required.</strong></li>
+      <li><strong>Products in Excellent Condition</strong></li>
+    </ul>
+  </details>
+  <details>
+    <summary>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h10l4 4v15H5zM14 3v5h5M9 12h6m-6 4h6"/></svg>
+      Terms &amp; Conditions
+    </summary>
+    <p>All prices mentioned are on a monthly basis.</p>
+    <ul>
+      <li><strong>Zero Deposit:</strong> For working professionals.</li>
+      <li><strong>Lock-in Period:</strong> 3 months.</li>
+      <li><strong>Delivery Charges:</strong> Based on delivery location.</li>
+      <li><strong>Delivery Time:</strong> 3–5 days.</li>
+      <li><strong>Return Notice:</strong> Please inform us at least 7 days before returning the products.</li>
+    </ul>
+  </details>
 </section>
 <section class="samples"><h2>Available Colors</h2><div><figure><span></span>White</figure><figure><span></span>Wooden</figure></div></section>
 <section class="product-card furniture-item">
@@ -687,10 +719,10 @@ html{scroll-padding:75px 0 95px}
 <h2 class="title mattress-title">Mattress</h2>
 <div class="add-to-cart-panel">
 <fieldset class="mattress-options"><legend>Choose a mattress</legend>
-<div class="mattress-group"><h3>Standard <span>4 inches</span></h3><div class="sizes">
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="mattress-option" value="Standard 4 inches • 3 × 6 (ft)" data-price="199" aria-label="Standard 4 inches, Single 3 × 6 ft, ₹199"><span><strong>Single</strong><small>3 × 6 ft</small><b>₹199</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="mattress-option" value="Standard 4 inches • 5 × 6 (ft)" data-price="299" aria-label="Standard 4 inches, Queen 5 × 6 ft, ₹299"><span><strong>Queen</strong><small>5 × 6 ft</small><b>₹299</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="mattress-option" value="Standard 4 inches • 6 × 6 (ft)" data-price="349" aria-label="Standard 4 inches, King 6 × 6 ft, ₹349"><span><strong>King</strong><small>6 × 6 ft</small><b>₹349</b></span></label>
+<div class="mattress-group"><h3>Standard <span>5 inches</span></h3><div class="sizes">
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="mattress-option" value="Standard 5 inches • 3 × 6 (ft)" data-price="199" aria-label="Standard 5 inches, Single 3 × 6 ft, ₹199"><span><strong>Single</strong><small>3 × 6 ft</small><b>₹199</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="mattress-option" value="Standard 5 inches • 5 × 6 (ft)" data-price="299" aria-label="Standard 5 inches, Queen 5 × 6 ft, ₹299"><span><strong>Queen</strong><small>5 × 6 ft</small><b>₹299</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="mattress-option" value="Standard 5 inches • 6 × 6 (ft)" data-price="349" aria-label="Standard 5 inches, King 6 × 6 ft, ₹349"><span><strong>King</strong><small>6 × 6 ft</small><b>₹349</b></span></label>
 </div></div>
 <div class="mattress-group"><h3>Premium <span>5 inches</span></h3><div class="sizes">
 <label class="pick"><input type="radio" autocomplete="off" class="variant" name="mattress-option" value="Premium 5 inches • 3 × 6 (ft)" data-price="299" aria-label="Premium 5 inches, Single 3 × 6 ft, ₹299"><span><strong>Single</strong><small>3 × 6 ft</small><b>₹299</b></span></label>
@@ -820,15 +852,15 @@ html{scroll-padding:75px 0 95px}
 <img decoding="async" loading="lazy" alt="High Back Chair Back" width="1206" height="1361" src="headrest-chair-back-960.webp" srcset="headrest-chair-back-480.webp 480w, headrest-chair-back-960.webp 960w" sizes="(min-width:1200px) 410px,(min-width:768px) 46vw,96vw"/>
 </div>
 <div class="info-panel">
-<h2 class="title">Black Office Chair</h2>
+<h2 class="title">Office Chair</h2>
 <div class="add-to-cart-panel">
-<fieldset><legend>Choose an option</legend><div class="variants"><label class="pick"><input type="radio" autocomplete="off" class="variant" name="black-office-chair-option" value="Mid Back" data-price="199" aria-label="Mid Back, ₹199"><span><span>Mid Back</span><b>₹199</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="black-office-chair-option" value="High Back" data-price="299" aria-label="High Back, ₹299" ><span><span>High Back</span><b>₹299</b></span></label></div></fieldset>
+<fieldset><legend>Choose an option</legend><div class="variants"><label class="pick"><input type="radio" autocomplete="off" class="variant" name="office-chair-option" value="Mid Back" data-price="199" aria-label="Mid Back, ₹199"><span><span>Mid Back</span><b>₹199</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="office-chair-option" value="High Back" data-price="299" aria-label="High Back, ₹299" ><span><span>High Back</span><b>₹299</b></span></label></div></fieldset>
 <div class="cart-controls">
-<div class="stepper"><button type="button" aria-label="Decrease quantity for Black Office Chair" data-step="-1">−</button>
-<input class="qty-input" aria-label="Quantity for Black Office Chair" type="number" inputmode="numeric" min="1" max="999" value="1">
-<button type="button" aria-label="Increase quantity for Black Office Chair" data-step="1">+</button></div>
-<button type="button" class="add-cart-btn" aria-live="polite" data-product="Black Office Chair" disabled>Add to cart</button>
+<div class="stepper"><button type="button" aria-label="Decrease quantity for Office Chair" data-step="-1">−</button>
+<input class="qty-input" aria-label="Quantity for Office Chair" type="number" inputmode="numeric" min="1" max="999" value="1">
+<button type="button" aria-label="Increase quantity for Office Chair" data-step="1">+</button></div>
+<button type="button" class="add-cart-btn" aria-live="polite" data-product="Office Chair" disabled>Add to cart</button>
 </div></div></div>
 </section>
 <section class="product-card furniture-item">
@@ -1119,8 +1151,10 @@ try {
     cart = saved.filter(x => x && typeof x.product === 'string' &&
       typeof x.variant === 'string' && Number.isFinite(x.price) &&
       x.price >= 0 && Number.isInteger(x.qty) && x.qty > 0);
-    // Normalize storage beds saved before the sizes shared one product card.
+    // Keep saved cart items consistent with current product names.
     for (const item of cart) {
+      if (/^Black Office Chair$/.test(item.product)) item.product = 'Office Chair';
+      if (item.product === 'Mattress') item.variant = item.variant.replace(/^Standard 4(?= inches)/, 'Standard 5');
       if (!/^Wooden (Single|Double) Bed With Storage$/.test(item.product)) continue;
       const size = {'3':'Single', '5':'Queen', '6':'King'}[item.variant.charAt(0)];
       if (size) {
