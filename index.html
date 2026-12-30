@@ -4,7 +4,7 @@
 <head>
 <title>MoSu Rental | Furniture &amp; Electronics in Pune</title>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NG/z8TFZ7Xk6SAuOtg3bZBSgfG6qDsMuvwuFnaxENSM=' 'sha256-tTFx2xLe21/eY6ovJdSdoS/7XK6lrHAKmRN5yR+XBOg='; style-src 'sha256-vi4VsGK3DGzo5xT7fX4Lis0GKXNTb2wHmZqVa5Jlwxs=' 'sha256-H9te9ClawWt+ZN7NeMxUrO3SvDdlj8jj+amo+TEcr+Q=' 'sha256-tGVGWfbz68MozIyzQJz4mHySomT75EWskYqkJx1BEsY=' 'sha256-bmhxPG0EgweIqfVhP0+8/eWwtylmzBjsH/+69VH3uB0=' 'sha256-VUYaw8zClI8Ep8iexzbfhwEEKSZYAeXAKeUo6is8qIw='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NG/z8TFZ7Xk6SAuOtg3bZBSgfG6qDsMuvwuFnaxENSM=' 'sha256-V9UAC9y4QbAoIxJ+knhX1fReQcSmIMwr4kxlawtJ9kE='; style-src 'sha256-vi4VsGK3DGzo5xT7fX4Lis0GKXNTb2wHmZqVa5Jlwxs=' 'sha256-H9te9ClawWt+ZN7NeMxUrO3SvDdlj8jj+amo+TEcr+Q=' 'sha256-tGVGWfbz68MozIyzQJz4mHySomT75EWskYqkJx1BEsY=' 'sha256-bmhxPG0EgweIqfVhP0+8/eWwtylmzBjsH/+69VH3uB0=' 'sha256-t4t5t9GnYIt+WurR8Zo0ikCEC6WpOjU0nPiehHxsYbQ='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- Recalculate the CSP hashes after editing script or style blocks. -->
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -692,6 +692,18 @@ html{scroll-padding:75px 0 95px}
 .variants .pick>span>span{margin-right:6px}
 .variants .pick b{white-space:nowrap}
 @media(max-width:370px){.catalog-filter button{padding:6px 4px;font-size:13px}}
+
+.manual-card .info-panel{display:flex;flex-direction:column;justify-content:center;flex:1;padding:clamp(16px,2vw,26px);border:0}
+.manual-card .custom-intro{margin:0 0 20px;line-height:1.5;color:#665b51;font-size:14px}
+.manual-card .title{margin:14px 0 6px}
+.custom-symbol{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;color:#215791;background:#edf4fe}
+.manual-entry{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.manual-entry label{font-size:14px;font-weight:600;color:#514439}
+.manual-entry .field{display:block;margin-top:7px;width:100%;min-width:0;box-sizing:border-box;font:400 16px var(--font-main);padding:13px 12px;color:var(--ink);border:1px solid #d8cec3;border-radius:11px;background:white}
+.manual-entry input:focus-visible{outline:2px solid #2867c4;outline-offset:1px}
+.manual-entry .add-cart-btn{overflow-wrap:anywhere}
+.manual-entry .field-error{font-size:13px;color:#a12824;line-height:1.4;margin:0}
+.manual-entry .field-error:empty{display:none}
 </style></head>
 <body>
 <header class="header">
@@ -1023,6 +1035,29 @@ html{scroll-padding:75px 0 95px}
 <button type="button" aria-label="Increase quantity for Sofa Set and Table" data-step="1">+</button></div>
 <button type="button" class="add-cart-btn" aria-live="polite" data-product="Sofa Set and Table" disabled>Add to cart</button>
 </div></div></div>
+</section>
+<section class="product-card furniture-item manual-card" aria-labelledby="custom-heading">
+<div class="info-panel">
+<div class="custom-symbol" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15V9a4 4 0 0 1 4-4h7M8 24v3m16-3v3M3 18a3 3 0 0 1 6 0v1h14v-1a3 3 0 0 1 6 0v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3ZM25 3v8m-4-4h8"/></svg></div>
+<h2 class="title" id="custom-heading">Add Custom Furniture</h2>
+<p class="custom-intro">Can’t find your item? Enter the monthly rent per item agreed with MoSu.</p>
+<div class="manual-entry">
+<label for="custom-name">Furniture name
+<input class="field" id="custom-name" type="text" maxlength="80" placeholder="e.g. Iron cot, 3 × 6 ft" autocomplete="off" required></label>
+<label for="custom-price">Monthly rent per item (₹)
+<input class="field" id="custom-price" type="text" inputmode="decimal" placeholder="e.g. 149" autocomplete="off" maxlength="12" required></label>
+<label for="custom-qty">Quantity</label>
+<div class="cart-controls">
+<div class="stepper">
+<button type="button" aria-label="Decrease custom quantity" data-step="-1">−</button>
+<input class="qty-input" id="custom-qty" type="number" min="1" max="999" step="1" inputmode="numeric" value="1" required>
+<button type="button" aria-label="Increase custom quantity" data-step="1">+</button>
+</div>
+<button type="button" id="custom-add" class="add-cart-btn" disabled aria-live="polite">Add to cart</button>
+</div>
+<p id="custom-error" class="field-error" role="status"></p>
+</div>
+</div>
 </section>
 <section class="product-card electronics-item" hidden>
 <div class="image-gallery">
@@ -1408,12 +1443,30 @@ for (const [product,variant,price] of [
   ["Television", "55 Inch • LED", 1999]
 ]) catalogue.set(itemKey(product,variant), Object.freeze({product, variant, price}));
 
+// Manual entries are separate from the fixed catalogue, even for matching names.
+function manualName(value) {
+  if (typeof value !== 'string' || value.length > 80) return '';
+  const name = value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,' ').trim().replace(/\s+/g,' ');
+  return /[\p{L}\p{N}]/u.test(name) ? name : '';
+}
+function validPrice(value) {
+  return Number.isFinite(value) && value > 0 && value <= 999999.99 && Number(value.toFixed(2)) === value;
+}
 function validatedCart(rows) {
-  if (!Array.isArray(rows) || rows.length > 128) return [];
+  if (!Array.isArray(rows) || rows.length > 129) return [];
   const lines = new Map();
   for (const row of rows) {
-    if (!row || !Number.isInteger(row.qty) || row.qty < 1 || row.qty > 999 ||
-        typeof row.product !== 'string' || typeof row.variant !== 'string' ||
+    if (!row || !Number.isInteger(row.qty) || row.qty < 1 || row.qty > 999) continue;
+    if (row.custom === true) {
+      const product = manualName(row.product);
+      if (!product || !validPrice(row.price)) continue;
+      const key = JSON.stringify(['custom',product.toLowerCase(),row.price]);
+      const found = lines.get(key);
+      if (found) found.qty = Math.min(999,found.qty+row.qty);
+      else lines.set(key, {custom:true, product, variant:'Custom furniture', price:row.price, qty:row.qty});
+      continue;
+    }
+    if (typeof row.product !== 'string' || typeof row.variant !== 'string' ||
         row.product.length > 100 || row.variant.length > 200) continue;
     let {product, variant} = row;
     if (product === 'Sofa with Free Table' && ['2 Seater','3 Seater'].includes(variant)) {
@@ -1445,13 +1498,14 @@ try {
 } catch (e) { /* Browsing with disabled or unreadable storage still works. */ }
 
 const modal = document.getElementById('cart-modal');
-const money = n => '₹' + Number(n).toLocaleString('en-IN');
+const money = n => '₹' + Number(n).toLocaleString('en-IN', {minimumFractionDigits:Math.round(n*100)%100 ? 2 : 0,maximumFractionDigits:2});
 const cleanQty = n => Math.min(999, Math.max(1, Math.floor(Number(n) || 1)));
 const totalRent = () => cart.reduce((sum, x) => sum + x.price * x.qty, 0);
 const saveCart = () => {
   cart = validatedCart(cart);
   try {
-    if (cart.length) localStorage.setItem(CART_KEY, JSON.stringify(cart.map(({product,variant,qty}) => ({product,variant,qty}))));
+    if (cart.length) localStorage.setItem(CART_KEY, JSON.stringify(cart.map(({custom,product,variant,qty,price}) =>
+      custom ? {custom:true,product,price,qty} : {product,variant,qty})));
     else localStorage.removeItem(CART_KEY);
   } catch (e) { /* Continue in memory if storage is disabled. */ }
   renderCart();
@@ -1504,14 +1558,67 @@ document.querySelectorAll('.add-to-cart-panel').forEach(panel => {
     input.value = qty;
     const line = selectedLine(option);
     if (!line) return;
-    cart.push({...line,qty});
-    saveCart();
+    if (!addLine({...line,qty})) return;
     clearTimeout(timer);
     btn.textContent = '✓ Added to cart';
     timer = setTimeout(update, 1200);
   });
   update();
 });
+
+function addLine(line) {
+  const next = validatedCart([...cart, line]);
+  if (next.length > 128 || next.reduce((sum, x) => sum + x.qty,0) !== cart.reduce((sum,x) => sum+x.qty,0) + line.qty) {
+    alert('Please review your cart. It can hold 128 different items and up to 999 of each.');
+    return false;
+  }
+  cart = next;
+  saveCart();
+  return true;
+}
+
+const manual = document.querySelector('.manual-entry');
+const customName = manual.querySelector('#custom-name');
+const customPrice = manual.querySelector('#custom-price');
+const customQty = manual.querySelector('#custom-qty');
+const customAdd = manual.querySelector('#custom-add');
+const customError = manual.querySelector('#custom-error');
+const [less, more] = manual.querySelectorAll('[data-step]');
+let manualTimer;
+function updateManual() {
+  clearTimeout(manualTimer);
+  const product = manualName(customName.value);
+  const raw = customPrice.value.trim();
+  const price = /^\d+(?:\.\d{1,2})?$/.test(raw) ? Number(raw) : NaN;
+  const qty = customQty.valueAsNumber;
+  const validQty = Number.isInteger(qty) && qty >= 1 && qty <= 999;
+  less.disabled = validQty && qty === 1;
+  more.disabled = validQty && qty === 999;
+  customError.textContent = customName.value && !product ? 'Enter a furniture name.' :
+    raw && !validPrice(price) ? 'Enter ₹0.01 to ₹9,99,999.99 without commas.' :
+    customQty.value && !validQty ? 'Enter a whole quantity from 1 to 999.' : '';
+  customAdd.disabled = !(product && validPrice(price) && validQty);
+  customAdd.textContent = customAdd.disabled ? 'Add to cart' : 'Add to cart · '+money(price*qty);
+  if (!customAdd.disabled) return {custom:true,product,price,qty};
+}
+manual.addEventListener('input', updateManual);
+manual.addEventListener('change', updateManual);
+for (const step of [less, more]) {
+  step.addEventListener('click', () => {
+    customQty.value = cleanQty((customQty.valueAsNumber || 0) + Number(step.dataset.step));
+    updateManual();
+  });
+}
+customAdd.addEventListener('click', () => {
+  const row = updateManual();
+  if (!row || !addLine(row)) return;
+  customName.value = customPrice.value = '';
+  customQty.value = '1';
+  updateManual();
+  customAdd.textContent = '✓ Added to cart';
+  manualTimer = setTimeout(updateManual,1200);
+});
+updateManual();
 
 function makeCell(className, content, tag = 'td') {
   const el = document.createElement(tag);
@@ -1786,9 +1893,9 @@ function drawPdfRow(page, item, index) {
   drawLines(ctx, variantLines, positions[2] + 10, y + 15, 29);
   ctx.fillStyle = '#252525'; ctx.font = '21px Arial, sans-serif';
   ctx.fillText(String(item.qty), positions[3] + 10, y + 17);
-  ctx.fillText(money(item.price), positions[4] + 10, y + 17);
+  ctx.fillText(money(item.price), positions[4] + 10, y + 17, PDF_COL_WIDTHS[4]-20);
   ctx.font = 'bold 21px Arial, sans-serif';
-  ctx.fillText(money(item.qty * item.price), positions[5] + 10, y + 17);
+  ctx.fillText(money(item.qty * item.price), positions[5] + 10, y + 17, PDF_COL_WIDTHS[5]-20);
   page.y = y + rowHeight;
   return true;
 }
