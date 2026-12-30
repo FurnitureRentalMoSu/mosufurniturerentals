@@ -4,7 +4,7 @@
 <head>
 <title>MoSu Rental | Furniture &amp; Electronics in Pune</title>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NG/z8TFZ7Xk6SAuOtg3bZBSgfG6qDsMuvwuFnaxENSM=' 'sha256-V9UAC9y4QbAoIxJ+knhX1fReQcSmIMwr4kxlawtJ9kE='; style-src 'sha256-vi4VsGK3DGzo5xT7fX4Lis0GKXNTb2wHmZqVa5Jlwxs=' 'sha256-H9te9ClawWt+ZN7NeMxUrO3SvDdlj8jj+amo+TEcr+Q=' 'sha256-tGVGWfbz68MozIyzQJz4mHySomT75EWskYqkJx1BEsY=' 'sha256-bmhxPG0EgweIqfVhP0+8/eWwtylmzBjsH/+69VH3uB0=' 'sha256-t4t5t9GnYIt+WurR8Zo0ikCEC6WpOjU0nPiehHxsYbQ='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NG/z8TFZ7Xk6SAuOtg3bZBSgfG6qDsMuvwuFnaxENSM=' 'sha256-Fo/K+VRLc/68ZHOI9+0ARTd4JAEbtiFONRvMVJpyTMM='; style-src 'sha256-WfZRJXQkTtPLqQl7IDV9VwWOH+2Fn3GjpnE9lwiYTyQ=' 'sha256-H9te9ClawWt+ZN7NeMxUrO3SvDdlj8jj+amo+TEcr+Q=' 'sha256-tGVGWfbz68MozIyzQJz4mHySomT75EWskYqkJx1BEsY=' 'sha256-bmhxPG0EgweIqfVhP0+8/eWwtylmzBjsH/+69VH3uB0=' 'sha256-CORLe2XpFk8xWLBTMhwHALuUoIEM+mLBoLkByyrus2g='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- Recalculate the CSP hashes after editing script or style blocks. -->
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -382,7 +382,7 @@ body {
 .add-cart-btn{flex:1}
 #cart-floating{position:fixed;bottom:22px;right:20px;z-index:120;background:#4b260f;color:white;border:0;border-radius:40px;padding:14px 19px;box-shadow:0 7px 25px #0003;font-size:15px;font-weight:700;cursor:pointer}
 #cart-count{background:#c18a4c;border-radius:20px;padding:3px 8px;margin-left:6px}
-.cart-modal[hidden]{display:none!important}.cart-modal{position:fixed;inset:0;z-index:200;background:#0008;display:flex;justify-content:center;align-items:center;padding:12px}
+.cart-modal[hidden]{display:none!important}.cart-modal{position:fixed;top:0;left:0;bottom:0;right:0;inset:0;z-index:200;background:#0008;display:flex;justify-content:center;align-items:center;padding:12px}
 .cart-dialog{background:#fff;border-radius:22px;width:min(760px,100%);max-height:92vh;overflow-y:auto;padding:22px;box-sizing:border-box}
 .cart-heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cart-heading-row h2{margin:0;font-size:21px}.cart-heading-row button{border:0;background:#f2f2f7;border-radius:50%;width:35px;height:35px;cursor:pointer}
 .cart-note{color:#636366;font-size:13px;line-height:1.5}.customer-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.customer-fields label{font-size:12px;font-weight:600}.customer-fields input{box-sizing:border-box;width:100%;padding:11px;margin-top:6px;border:1px solid #ddd;border-radius:9px;font-size:14px}
@@ -704,6 +704,28 @@ html{scroll-padding:75px 0 95px}
 .manual-entry .add-cart-btn{overflow-wrap:anywhere}
 .manual-entry .field-error{font-size:13px;color:#a12824;line-height:1.4;margin:0}
 .manual-entry .field-error:empty{display:none}
+
+@media screen{
+ #customer-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px;margin:10px 0}
+ #customer-form label{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-end;min-width:0;font-size:12px;line-height:1.3}
+ #customer-form .required-star{margin-left:3px}
+ #customer-form input{min-width:0;min-height:40px;padding:8px 9px;border-radius:9px;font-size:16px;font-weight:400;line-height:1.3;margin-top:4px}
+ #customer-form input::placeholder{font-size:13px;color:#74767d;opacity:1}
+ .fixed-place{display:grid;align-content:center;gap:4px;font-size:13px;font-weight:600;color:#173b70;min-width:0}
+ .fixed-place div{display:flex;gap:5px;align-items:baseline;flex-wrap:wrap}
+ .fixed-place span{min-width:32px;font-size:12px;color:#6b625b;font-weight:500}
+ .privacy-note{font-size:12px;margin:5px 0;line-height:1.35}
+ .cart-section-title{margin:12px 0 7px}
+}
+@media screen and (min-width:750px){#customer-form{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@media screen and (max-width:370px){
+ #customer-form{gap:8px 7px}
+ #customer-form label,.fixed-place span{font-size:11px}
+ #customer-form input{padding:7px}
+ #customer-form input::placeholder{font-size:12px}
+ .fixed-place{font-size:12px}
+ .fixed-place span{min-width:27px}
+}
 </style></head>
 <body>
 <header class="header">
@@ -730,12 +752,12 @@ html{scroll-padding:75px 0 95px}
       Terms &amp; Conditions
     </summary>
     <ul>
+      <li><strong>Return Notice:</strong> Please give us at least 15 days’ notice before returning any items.</li>
       <li><strong>Rental Frequency:</strong> All prices shown are per month.</li>
       <li><strong>Zero Deposit:</strong> For working professionals.</li>
       <li><strong>Lock-in Period:</strong> 3 months.</li>
       <li><strong>Delivery Charges:</strong> Based on delivery location.</li>
       <li><strong>Delivery Time:</strong> 3–5 days.</li>
-      <li><strong>Return Notice:</strong> Please inform us at least 7 days before returning the products.</li>
     </ul>
   </details>
 </section>
@@ -1334,11 +1356,16 @@ document.querySelectorAll('.product-card').forEach(card => {
 <div class="cart-modal" hidden id="cart-modal">
   <div aria-labelledby="cart-heading" aria-modal="true" class="cart-dialog" role="dialog">
     <div class="cart-heading-row"><h2 id="cart-heading">Your Rental Order Summary</h2><button aria-label="Close cart" id="cart-close" type="button">✕</button></div>
-    <p class="privacy-note">Your name, phone and address go into the PDF on this device. Share it only with MoSu. These fields clear when you close the cart or start a download.</p>
-    <div class="customer-fields" id="customer-form" role="group" aria-label="Customer details">
-      <label>Name <span class="required-star">*</span><input id="customer-name" type="text" placeholder="Enter full name" autocomplete="off" spellcheck="false" maxlength="100" required/></label>
-      <label>Phone <span class="required-star">*</span><input id="customer-phone" type="tel" inputmode="tel" placeholder="Enter mobile number" autocomplete="off" spellcheck="false" maxlength="18" required/></label>
-      <label class="address-field">Delivery Address <span class="required-star">*</span><textarea id="customer-address" placeholder="Flat / building, street, area, city and PIN code" autocomplete="off" spellcheck="false" rows="3" maxlength="500" required></textarea></label>
+    <p class="privacy-note">Your details clear when you close the cart or start a PDF download.</p>
+    <div class="customer-fields" id="customer-form" role="group" aria-label="Customer and delivery details">
+      <label>Name <span class="required-star">*</span><input id="customer-name" type="text" placeholder="Full name" autocomplete="off" spellcheck="false" maxlength="100" required></label>
+      <label>Mobile No. <span class="required-star">*</span><input id="customer-phone" type="tel" inputmode="tel" placeholder="10-digit number" autocomplete="off" spellcheck="false" maxlength="18" required></label>
+      <label>House No. <span class="required-star">*</span><input id="customer-house" type="text" placeholder="e.g. 2109" autocomplete="off" spellcheck="false" maxlength="40" required></label>
+      <label>Building/Tower No. <span class="required-star">*</span><input id="customer-building" type="text" placeholder="e.g. Tower 54" autocomplete="off" spellcheck="false" maxlength="80" required></label>
+      <label>Society Name <span class="required-star">*</span><input id="customer-society" type="text" placeholder="e.g. Blue Ridge" autocomplete="off" spellcheck="false" maxlength="110" required></label>
+      <label>Area <span class="required-star">*</span><input id="customer-area" type="text" placeholder="e.g. Hinjewadi Phase 1" autocomplete="off" spellcheck="false" maxlength="130" required></label>
+      <label>PIN Code <span class="required-star">*</span><input id="customer-pin" type="text" inputmode="numeric" pattern="[1-9][0-9]{5}" placeholder="e.g. 122645" autocomplete="off" spellcheck="false" maxlength="6" required></label>
+      <div class="fixed-place" aria-label="Fixed delivery location"><div><span>City</span> Pune</div><div><span>State</span> Maharashtra</div></div>
     </div>
     <h3 class="cart-section-title">Selected Items</h3>
     <div class="cart-table-wrap" role="region" aria-label="Selected rental items table" tabindex="0">
@@ -1701,9 +1728,9 @@ document.getElementById('clear-cart').addEventListener('click', () => {
 
 const nameField = document.getElementById('customer-name');
 const phoneField = document.getElementById('customer-phone');
-const addressField = document.getElementById('customer-address');
+const addressFields = ['house','building','society','area','pin'].map(key => document.getElementById('customer-'+key));
 const status = document.getElementById('pdf-status');
-const fields = [nameField, phoneField, addressField];
+const fields = [nameField, phoneField, ...addressFields];
 function clearPrint() {
   const print = document.getElementById('print-summary');
   print.hidden = true;
@@ -1735,10 +1762,18 @@ function validateOrder() {
   const clean = field => field.value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g,' ').trim();
   const name = clean(nameField);
   const phone = phoneField.value.trim().replace(/[ ()-]/g,'');
-  const address = clean(addressField);
+  const addressParts = addressFields.map(clean);
   if (!name || name.length > 100) return invalid(nameField, 'Enter your name (up to 100 characters).');
   if (!/^(?:\+?91)?[6-9][0-9]{9}$/.test(phone)) return invalid(phoneField, 'Enter a 10-digit Indian mobile number, with or without +91.');
-  if (!address || address.length > 500) return invalid(addressField, 'Enter a delivery address (up to 500 characters).');
+  const labels = ['house number','building or tower number','society name','area','PIN code'];
+  for (let i=0; i<addressFields.length; i++) {
+    if (!addressParts[i] || addressParts[i].length > addressFields[i].maxLength) {
+      return invalid(addressFields[i], 'Enter your ' + labels[i] + '.');
+    }
+  }
+  const [house,building,society,area,pin] = addressParts;
+  if (!/^[1-9][0-9]{5}$/.test(pin)) return invalid(addressFields[4], 'Enter a 6-digit PIN code.');
+  const address = [house,building,society,area,'Pune','Maharashtra'].join(', ') + ' - ' + pin;
   return {name,phone,address};
 }
 
