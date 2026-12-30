@@ -4,7 +4,7 @@
 <head>
 <title>MoSu Rental | Furniture &amp; Electronics in Pune</title>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NG/z8TFZ7Xk6SAuOtg3bZBSgfG6qDsMuvwuFnaxENSM=' 'sha256-+zFNWwO7u67f5JdHmAF015JKGcqwgfDam7Btal+FUrE='; style-src 'sha256-WfZRJXQkTtPLqQl7IDV9VwWOH+2Fn3GjpnE9lwiYTyQ=' 'sha256-H9te9ClawWt+ZN7NeMxUrO3SvDdlj8jj+amo+TEcr+Q=' 'sha256-tGVGWfbz68MozIyzQJz4mHySomT75EWskYqkJx1BEsY=' 'sha256-bmhxPG0EgweIqfVhP0+8/eWwtylmzBjsH/+69VH3uB0=' 'sha256-cGG6hwaqVq1iUqCHoWMTCbi9SYljDwtwW4TLl1ekWEw='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NG/z8TFZ7Xk6SAuOtg3bZBSgfG6qDsMuvwuFnaxENSM=' 'sha256-P1G22MQofdw1yJszf7LxtTKkxU9/GuYkzc+cj9eVml4='; style-src 'sha256-WfZRJXQkTtPLqQl7IDV9VwWOH+2Fn3GjpnE9lwiYTyQ=' 'sha256-H9te9ClawWt+ZN7NeMxUrO3SvDdlj8jj+amo+TEcr+Q=' 'sha256-tGVGWfbz68MozIyzQJz4mHySomT75EWskYqkJx1BEsY=' 'sha256-bmhxPG0EgweIqfVhP0+8/eWwtylmzBjsH/+69VH3uB0=' 'sha256-1aZ6O8p4rahE18xG2p62t3fyOmH6UsEFWDsrqVQooWM='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- Recalculate the CSP hashes after editing script or style blocks. -->
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -731,7 +731,9 @@ html{scroll-padding:75px 0 95px}
 /* Stock status */
 .stock-badge{display:block;width:fit-content;margin:0 0 12px;padding:5px 11px;border-radius:16px;background:#ffebe6;color:#972c1d;font-size:13px;font-weight:700;line-height:1.3}
 .pick.unavailable{cursor:not-allowed}
-.pick.unavailable>span{background:#f8f7f5;color:#746e69;border-color:#e7e2dc;box-shadow:none}
+.pick.unavailable>span{background:#f0f0f0;color:#646464;border-color:#dedede;box-shadow:none}
+.pick.unavailable small:not(.stock-note){color:#646464}
+.pick.unavailable .tone{filter:grayscale(1);opacity:.6}
 .pick .stock-note{display:block;font-size:12px;font-weight:650;color:#9c3021;line-height:1.3;margin:4px 0 0}
 .sizes .stock-note{font-size:11px}
 .sizes .pick>span,.tones .pick>span{height:100%}
@@ -740,7 +742,13 @@ html{scroll-padding:75px 0 95px}
 .tones .stock-note{flex-basis:100%;text-align:center}
 .sold-out .cart-controls,.sold-out .tones,.sold-out legend{display:none}
 .sold-out .variants .pick>span:before{display:none}
-.sold-out .variants .pick>span{background:#faf9f7;color:#645e57}
+.feed .product-card.out-of-stock{background:#f2f2f2;border-color:#dedede;box-shadow:none}
+.out-of-stock .image-gallery{filter:grayscale(100%);opacity:.6}
+.out-of-stock .dots-container{filter:grayscale(100%)}
+.out-of-stock .info-panel{border-color:#dedede}
+.out-of-stock .info-panel .title,.out-of-stock .service-note{color:#606060}
+.out-of-stock .sold-out .pick>span,.out-of-stock .fixed-choice{background:#e9e9e9;border-color:#d9d9d9;color:#606060}
+.out-of-stock .fixed-choice small{color:#606060}
 </style></head>
 <body>
 <header class="header">
@@ -831,28 +839,6 @@ html{scroll-padding:75px 0 95px}
 </div></div></div>
 </section>
 <section class="product-card furniture-item">
-<div class="dots-container"><span class="dot active"></span><span class="dot"></span></div>
-<div class="image-gallery gallery-60">
-<img decoding="async" loading="lazy" alt="Single Wooden Bed" src="single-wooden-bed-480.webp" srcset="single-wooden-bed-480.webp 480w, single-wooden-bed-891.webp 891w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
-<img decoding="async" loading="lazy" alt="Queen Double Bed" src="queen-double-bed-480.webp" srcset="queen-double-bed-480.webp 480w, queen-double-bed-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Wooden Bed With Storage</h2>
-<div class="add-to-cart-panel">
-<fieldset><legend>Choose a bed size</legend><div class="variants">
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="bed-size" value="Single • 3 × 6 (ft)" data-price="399"><span><span>Single<small>3 × 6 ft</small></span><b>₹399</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="bed-size" value="Queen • 5 × 6 (ft)" data-price="799"><span><span>Queen<small>5 × 6 ft</small></span><b>₹799</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="bed-size" value="King • 6 × 6 (ft)" data-price="899"><span><span>King<small>6 × 6 ft</small></span><b>₹899</b></span></label>
-</div></fieldset>
-<fieldset><legend>Choose a color</legend><div class="tones"><label class="pick"><input type="radio" autocomplete="off" class="finish" name="wooden-bed-with-storage-color" value="White"><span><i class="tone white"></i>White</span></label><label class="pick"><input type="radio" autocomplete="off" class="finish" name="wooden-bed-with-storage-color" value="Wooden" ><span><i class="tone wooden"></i>Wooden</span></label></div></fieldset>
-<div class="cart-controls">
-<div class="stepper"><button type="button" aria-label="Decrease quantity for Wooden Bed With Storage" data-step="-1">−</button>
-<input class="qty-input" aria-label="Quantity for Wooden Bed With Storage" type="number" inputmode="numeric" min="1" max="999" value="1">
-<button type="button" aria-label="Increase quantity for Wooden Bed With Storage" data-step="1">+</button></div>
-<button type="button" class="add-cart-btn" aria-live="polite" data-product="Wooden Bed With Storage" disabled>Add to cart</button>
-</div></div></div>
-</section>
-<section class="product-card furniture-item">
 <div class="dots-container">
 <span class="dot active"></span>
 <span class="dot"></span>
@@ -872,6 +858,85 @@ html{scroll-padding:75px 0 95px}
 <input class="qty-input" aria-label="Quantity for 2 Door Almirah with Mirror" type="number" inputmode="numeric" min="1" max="999" value="1">
 <button type="button" aria-label="Increase quantity for 2 Door Almirah with Mirror" data-step="1">+</button></div>
 <button type="button" class="add-cart-btn" aria-live="polite" data-product="2 Door Almirah with Mirror" disabled>Add to cart</button>
+</div></div></div>
+</section>
+<section class="product-card furniture-item">
+<div class="dots-container"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<div class="image-gallery">
+<img decoding="async" loading="lazy" alt="Office Chair — photo 1" src="low-mesh-chair-480.webp" srcset="low-mesh-chair-480.webp 480w, low-mesh-chair-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
+<img decoding="async" loading="lazy" alt="Office Chair — photo 2" src="medium-mesh-chair-480.webp" srcset="medium-mesh-chair-480.webp 480w, medium-mesh-chair-921.webp 921w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
+<img decoding="async" loading="lazy" alt="Office Chair — photo 3" src="medium-mesh-chair-back-480.webp" srcset="medium-mesh-chair-back-480.webp 480w, medium-mesh-chair-back-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
+<img decoding="async" loading="lazy" alt="Office Chair — photo 4" src="headrest-chair-480.webp" srcset="headrest-chair-480.webp 480w, headrest-chair-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
+<img decoding="async" loading="lazy" alt="Office Chair — photo 5" src="headrest-chair-back-480.webp" srcset="headrest-chair-back-480.webp 480w, headrest-chair-back-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
+</div>
+<div class="info-panel">
+<h2 class="title">Office Chair</h2>
+<div class="add-to-cart-panel">
+<fieldset><legend>Choose an option</legend><div class="variants"><label class="pick"><input type="radio" autocomplete="off" class="variant" name="office-chair-option" value="Mid Back" data-price="199"><span><span>Mid Back</span><b>₹199</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="office-chair-option" value="Lumbar Mesh" data-price="299"><span><span>Lumbar Mesh</span><b>₹299</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="office-chair-option" value="High Back" data-price="299"><span><span>High Back</span><b>₹299</b></span></label></div></fieldset>
+<div class="cart-controls">
+<div class="stepper"><button type="button" aria-label="Decrease quantity for Office Chair" data-step="-1">−</button>
+<input class="qty-input" aria-label="Quantity for Office Chair" type="number" inputmode="numeric" min="1" max="999" value="1">
+<button type="button" aria-label="Increase quantity for Office Chair" data-step="1">+</button></div>
+<button type="button" class="add-cart-btn" aria-live="polite" data-product="Office Chair" disabled>Add to cart</button>
+</div></div></div>
+</section>
+<section class="product-card furniture-item">
+<div class="image-gallery gallery-60">
+<img decoding="async" loading="lazy" alt="Basic Table" src="basic-table-480.webp" srcset="basic-table-480.webp 480w, basic-table-679.webp 679w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
+</div>
+<div class="info-panel">
+<h2 class="title">Table</h2>
+<div class="add-to-cart-panel">
+<fieldset><legend>Choose an option</legend><div class="variants"><label class="pick"><input type="radio" autocomplete="off" class="variant" name="table-option" value="2 × 3 (ft) • 2.5 ft" data-price="149" aria-label="2 × 3 (ft) • 2.5 ft, ₹149"><span><span>2 × 3 ft<small>Height 2.5 ft</small></span><b>₹149</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="table-option" value="2.5 × 4 (ft) • 2.5 ft" data-price="199" aria-label="2.5 × 4 (ft) • 2.5 ft, ₹199" ><span><span>2.5 × 4 ft<small>Height 2.5 ft</small></span><b>₹199</b></span></label></div></fieldset>
+<fieldset><legend>Choose a color</legend><div class="tones"><label class="pick"><input type="radio" autocomplete="off" class="finish" name="table-color" value="White"><span><i class="tone white"></i>White</span></label><label class="pick"><input type="radio" autocomplete="off" class="finish" name="table-color" value="Wooden" ><span><i class="tone wooden"></i>Wooden</span></label></div></fieldset>
+<div class="cart-controls">
+<div class="stepper"><button type="button" aria-label="Decrease quantity for Table" data-step="-1">−</button>
+<input class="qty-input" aria-label="Quantity for Table" type="number" inputmode="numeric" min="1" max="999" value="1">
+<button type="button" aria-label="Increase quantity for Table" data-step="1">+</button></div>
+<button type="button" class="add-cart-btn" aria-live="polite" data-product="Table" disabled>Add to cart</button>
+</div></div></div>
+</section>
+<section class="product-card furniture-item">
+<div class="image-gallery">
+<img decoding="async" loading="lazy" alt="Sofa Set and Table" src="sofa-set-480.webp" srcset="sofa-set-480.webp 480w, sofa-set-687.webp 687w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
+</div>
+<div class="info-panel">
+<h2 class="title">Sofa Set and Table</h2>
+<div class="add-to-cart-panel">
+<fieldset><legend>Choose an option</legend><div class="variants"><label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="2 Seater Sofa • Free Table" data-price="399"><span><span>2 Seater Sofa<small>Free Table</small></span><b>₹399</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="3 Seater Sofa • Free Table" data-price="599"><span><span>3 Seater Sofa<small>Free Table</small></span><b>₹599</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="5 Seater Sofa" data-price="999"><span><span>5 Seater Sofa</span><b>₹999</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="Center Table" data-price="149"><span><span>Center Table</span><b>₹149</b></span></label></div></fieldset>
+<div class="cart-controls">
+<div class="stepper"><button type="button" aria-label="Decrease quantity for Sofa Set and Table" data-step="-1">−</button>
+<input class="qty-input" aria-label="Quantity for Sofa Set and Table" type="number" inputmode="numeric" min="1" max="999" value="1">
+<button type="button" aria-label="Increase quantity for Sofa Set and Table" data-step="1">+</button></div>
+<button type="button" class="add-cart-btn" aria-live="polite" data-product="Sofa Set and Table" disabled>Add to cart</button>
+</div></div></div>
+</section>
+<section class="product-card furniture-item">
+<div class="dots-container"><span class="dot active"></span><span class="dot"></span></div>
+<div class="image-gallery gallery-60">
+<img decoding="async" loading="lazy" alt="Single Wooden Bed" src="single-wooden-bed-480.webp" srcset="single-wooden-bed-480.webp 480w, single-wooden-bed-891.webp 891w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
+<img decoding="async" loading="lazy" alt="Queen Double Bed" src="queen-double-bed-480.webp" srcset="queen-double-bed-480.webp 480w, queen-double-bed-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
+</div>
+<div class="info-panel">
+<h2 class="title">Wooden Bed With Storage</h2>
+<div class="add-to-cart-panel">
+<fieldset><legend>Choose a bed size</legend><div class="variants">
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="bed-size" value="Single • 3 × 6 (ft)" data-price="399"><span><span>Single<small>3 × 6 ft</small></span><b>₹399</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="bed-size" value="Queen • 5 × 6 (ft)" data-price="799"><span><span>Queen<small>5 × 6 ft</small></span><b>₹799</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="bed-size" value="King • 6 × 6 (ft)" data-price="899"><span><span>King<small>6 × 6 ft</small></span><b>₹899</b></span></label>
+</div></fieldset>
+<fieldset><legend>Choose a color</legend><div class="tones"><label class="pick"><input type="radio" autocomplete="off" class="finish" name="wooden-bed-with-storage-color" value="White"><span><i class="tone white"></i>White</span></label><label class="pick"><input type="radio" autocomplete="off" class="finish" name="wooden-bed-with-storage-color" value="Wooden" ><span><i class="tone wooden"></i>Wooden</span></label></div></fieldset>
+<div class="cart-controls">
+<div class="stepper"><button type="button" aria-label="Decrease quantity for Wooden Bed With Storage" data-step="-1">−</button>
+<input class="qty-input" aria-label="Quantity for Wooden Bed With Storage" type="number" inputmode="numeric" min="1" max="999" value="1">
+<button type="button" aria-label="Increase quantity for Wooden Bed With Storage" data-step="1">+</button></div>
+<button type="button" class="add-cart-btn" aria-live="polite" data-product="Wooden Bed With Storage" disabled>Add to cart</button>
 </div></div></div>
 </section>
 <section class="product-card furniture-item">
@@ -953,45 +1018,6 @@ html{scroll-padding:75px 0 95px}
 </div></div></div>
 </section>
 <section class="product-card furniture-item">
-<div class="dots-container"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-<div class="image-gallery">
-<img decoding="async" loading="lazy" alt="Office Chair — photo 1" src="low-mesh-chair-480.webp" srcset="low-mesh-chair-480.webp 480w, low-mesh-chair-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
-<img decoding="async" loading="lazy" alt="Office Chair — photo 2" src="medium-mesh-chair-480.webp" srcset="medium-mesh-chair-480.webp 480w, medium-mesh-chair-921.webp 921w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
-<img decoding="async" loading="lazy" alt="Office Chair — photo 3" src="medium-mesh-chair-back-480.webp" srcset="medium-mesh-chair-back-480.webp 480w, medium-mesh-chair-back-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
-<img decoding="async" loading="lazy" alt="Office Chair — photo 4" src="headrest-chair-480.webp" srcset="headrest-chair-480.webp 480w, headrest-chair-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
-<img decoding="async" loading="lazy" alt="Office Chair — photo 5" src="headrest-chair-back-480.webp" srcset="headrest-chair-back-480.webp 480w, headrest-chair-back-960.webp 960w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Office Chair</h2>
-<div class="add-to-cart-panel">
-<fieldset><legend>Choose an option</legend><div class="variants"><label class="pick"><input type="radio" autocomplete="off" class="variant" name="office-chair-option" value="Mid Back" data-price="199"><span><span>Mid Back</span><b>₹199</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="office-chair-option" value="Lumbar Mesh" data-price="299"><span><span>Lumbar Mesh</span><b>₹299</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="office-chair-option" value="High Back" data-price="299"><span><span>High Back</span><b>₹299</b></span></label></div></fieldset>
-<div class="cart-controls">
-<div class="stepper"><button type="button" aria-label="Decrease quantity for Office Chair" data-step="-1">−</button>
-<input class="qty-input" aria-label="Quantity for Office Chair" type="number" inputmode="numeric" min="1" max="999" value="1">
-<button type="button" aria-label="Increase quantity for Office Chair" data-step="1">+</button></div>
-<button type="button" class="add-cart-btn" aria-live="polite" data-product="Office Chair" disabled>Add to cart</button>
-</div></div></div>
-</section>
-<section class="product-card furniture-item">
-<div class="image-gallery gallery-60">
-<img decoding="async" loading="lazy" alt="Basic Table" src="basic-table-480.webp" srcset="basic-table-480.webp 480w, basic-table-679.webp 679w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Table</h2>
-<div class="add-to-cart-panel">
-<fieldset><legend>Choose an option</legend><div class="variants"><label class="pick"><input type="radio" autocomplete="off" class="variant" name="table-option" value="2 × 3 (ft) • 2.5 ft" data-price="149" aria-label="2 × 3 (ft) • 2.5 ft, ₹149"><span><span>2 × 3 ft<small>Height 2.5 ft</small></span><b>₹149</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="table-option" value="2.5 × 4 (ft) • 2.5 ft" data-price="199" aria-label="2.5 × 4 (ft) • 2.5 ft, ₹199" ><span><span>2.5 × 4 ft<small>Height 2.5 ft</small></span><b>₹199</b></span></label></div></fieldset>
-<fieldset><legend>Choose a color</legend><div class="tones"><label class="pick"><input type="radio" autocomplete="off" class="finish" name="table-color" value="White"><span><i class="tone white"></i>White</span></label><label class="pick"><input type="radio" autocomplete="off" class="finish" name="table-color" value="Wooden" ><span><i class="tone wooden"></i>Wooden</span></label></div></fieldset>
-<div class="cart-controls">
-<div class="stepper"><button type="button" aria-label="Decrease quantity for Table" data-step="-1">−</button>
-<input class="qty-input" aria-label="Quantity for Table" type="number" inputmode="numeric" min="1" max="999" value="1">
-<button type="button" aria-label="Increase quantity for Table" data-step="1">+</button></div>
-<button type="button" class="add-cart-btn" aria-live="polite" data-product="Table" disabled>Add to cart</button>
-</div></div></div>
-</section>
-<section class="product-card furniture-item">
 <div class="dots-container">
 <span class="dot active"></span>
 <span class="dot"></span>
@@ -1068,24 +1094,6 @@ html{scroll-padding:75px 0 95px}
 <input class="qty-input" aria-label="Quantity for TV Unit" type="number" inputmode="numeric" min="1" max="999" value="1">
 <button type="button" aria-label="Increase quantity for TV Unit" data-step="1">+</button></div>
 <button type="button" class="add-cart-btn" aria-live="polite" data-product="TV Unit" disabled>Add to cart</button>
-</div></div></div>
-</section>
-<section class="product-card furniture-item">
-<div class="image-gallery">
-<img decoding="async" loading="lazy" alt="Sofa Set and Table" src="sofa-set-480.webp" srcset="sofa-set-480.webp 480w, sofa-set-687.webp 687w" sizes="(min-width: 1280px) 393px, (min-width: 1200px) calc(33.33vw - 34px), (min-width: 768px) calc(47vw - 9px), 94vw"/>
-</div>
-<div class="info-panel">
-<h2 class="title">Sofa Set and Table</h2>
-<div class="add-to-cart-panel">
-<fieldset><legend>Choose an option</legend><div class="variants"><label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="2 Seater Sofa • Free Table" data-price="399"><span><span>2 Seater Sofa<small>Free Table</small></span><b>₹399</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="3 Seater Sofa • Free Table" data-price="599"><span><span>3 Seater Sofa<small>Free Table</small></span><b>₹599</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="5 Seater Sofa" data-price="999"><span><span>5 Seater Sofa</span><b>₹999</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="Center Table" data-price="149"><span><span>Center Table</span><b>₹149</b></span></label></div></fieldset>
-<div class="cart-controls">
-<div class="stepper"><button type="button" aria-label="Decrease quantity for Sofa Set and Table" data-step="-1">−</button>
-<input class="qty-input" aria-label="Quantity for Sofa Set and Table" type="number" inputmode="numeric" min="1" max="999" value="1">
-<button type="button" aria-label="Increase quantity for Sofa Set and Table" data-step="1">+</button></div>
-<button type="button" class="add-cart-btn" aria-live="polite" data-product="Sofa Set and Table" disabled>Add to cart</button>
 </div></div></div>
 </section>
 <section class="product-card furniture-item manual-card" aria-labelledby="custom-heading">
@@ -1620,6 +1628,7 @@ document.querySelectorAll('.add-to-cart-panel').forEach(panel => {
   }
   if (soldOut) {
     panel.classList.add('sold-out');
+    panel.closest('.product-card').classList.add('out-of-stock');
     const badge = document.createElement('span');
     badge.className = 'stock-badge';
     badge.textContent = 'Out of stock';
