@@ -4,7 +4,7 @@
 <head>
 <title>MoSu Rental | Furniture &amp; Electronics in Pune</title>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NG/z8TFZ7Xk6SAuOtg3bZBSgfG6qDsMuvwuFnaxENSM=' 'sha256-Brl+Y/A3N7pw2iy4l6cHkRI/dy/m4fpw8+bGwPes3PE='; style-src 'sha256-WfZRJXQkTtPLqQl7IDV9VwWOH+2Fn3GjpnE9lwiYTyQ=' 'sha256-H9te9ClawWt+ZN7NeMxUrO3SvDdlj8jj+amo+TEcr+Q=' 'sha256-tGVGWfbz68MozIyzQJz4mHySomT75EWskYqkJx1BEsY=' 'sha256-bmhxPG0EgweIqfVhP0+8/eWwtylmzBjsH/+69VH3uB0=' 'sha256-/xl4rBgk7QEl9nL9lZA7xN5rX7qJ1val5trrsJ4KSdg='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NG/z8TFZ7Xk6SAuOtg3bZBSgfG6qDsMuvwuFnaxENSM=' 'sha256-0hnBq2EEeGuVkNkFXnPnmetYJYMsz1EC1dpIVXu8k00='; style-src 'sha256-WfZRJXQkTtPLqQl7IDV9VwWOH+2Fn3GjpnE9lwiYTyQ=' 'sha256-H9te9ClawWt+ZN7NeMxUrO3SvDdlj8jj+amo+TEcr+Q=' 'sha256-tGVGWfbz68MozIyzQJz4mHySomT75EWskYqkJx1BEsY=' 'sha256-bmhxPG0EgweIqfVhP0+8/eWwtylmzBjsH/+69VH3uB0=' 'sha256-/xl4rBgk7QEl9nL9lZA7xN5rX7qJ1val5trrsJ4KSdg='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- Recalculate the CSP hashes after editing script or style blocks. -->
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -908,7 +908,7 @@ html{scroll-padding:75px 0 95px}
 <div class="add-to-cart-panel">
 <fieldset><legend>Choose an option</legend><div class="variants"><label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="2 Seater Sofa • Free Table" data-price="399"><span><span>2 Seater Sofa<small>Free Table</small></span><b>₹399</b></span></label>
 <label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="3 Seater Sofa • Free Table" data-price="499"><span><span>3 Seater Sofa<small>Free Table</small></span><b>₹499</b></span></label>
-<label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="5 Seater Sofa" data-price="599"><span><span>5 Seater Sofa</span><b>₹599</b></span></label>
+<label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="5 Seater Sofa • Free Table" data-price="599"><span><span>5 Seater Sofa<small>Free Table</small></span><b>₹599</b></span></label>
 <label class="pick"><input type="radio" autocomplete="off" class="variant" name="sofa-set-and-table-option" value="Center Table" data-price="149"><span><span>Center Table</span><b>₹149</b></span></label></div></fieldset>
 <div class="cart-controls">
 <div class="stepper"><button type="button" aria-label="Decrease quantity for Sofa Set and Table" data-step="-1">−</button>
@@ -1445,7 +1445,7 @@ for (const [product,variant,price,available] of [
   ["Mattress", "Elite • 3 × 6 (ft)", 299, false], // F-007
   ["Mattress", "Elite • 5 × 6 (ft)", 449, false], // F-008
   ["Mattress", "Elite • 6 × 6 (ft)", 499, false], // F-009
-  ["Wooden Bed With Storage", "Single • 3 × 6 (ft) | Color: White", 399, false], // F-010
+  ["Wooden Bed With Storage", "Single • 3 × 6 (ft) | Color: White", 399, true], // F-010
   ["Wooden Bed With Storage", "Single • 3 × 6 (ft) | Color: Wooden", 399, false], // F-011
   ["Wooden Bed With Storage", "Queen • 5 × 6 (ft) | Color: White", 799, false], // F-012
   ["Wooden Bed With Storage", "Queen • 5 × 6 (ft) | Color: Wooden", 799, false], // F-013
@@ -1498,7 +1498,7 @@ for (const [product,variant,price,available] of [
   ["TV Unit", "6 ft | Color: Wooden", 499, false], // F-060
   ["Sofa Set and Table", "2 Seater Sofa • Free Table", 399, true], // F-061
   ["Sofa Set and Table", "3 Seater Sofa • Free Table", 499, true], // F-062
-  ["Sofa Set and Table", "5 Seater Sofa", 599, true], // F-063
+  ["Sofa Set and Table", "5 Seater Sofa • Free Table", 599, true], // F-063
   ["Sofa Set and Table", "Center Table", 149, true], // F-064
   ["Fully Automatic Washing Machine Top Loaded", "6–7 Kg • Fully Automatic Top Load", 649, false], // E-001
   ["Refrigerator or Fridge", "Single Door • 185 Litre", 599, false], // E-002
@@ -1587,7 +1587,7 @@ document.querySelectorAll('.add-to-cart-panel').forEach(panel => {
   const options = [...panel.querySelectorAll('.variant')];
   const colors = [...panel.querySelectorAll('.finish')];
   const needsColor = colors.length > 0;
-  const disableColorOnly = btn.dataset.product === '2 Door Almirah with Mirror';
+  const disableColorOnly = ['2 Door Almirah with Mirror', 'Wooden Bed With Storage', 'Table'].includes(btn.dataset.product);
   const selected = () => panel.querySelector('.variant:checked, .variant[type="hidden"]');
   function selectedLine(option, color = panel.querySelector('.finish:checked')) {
     if (!option) return null;
@@ -1640,7 +1640,7 @@ document.querySelectorAll('.add-to-cart-panel').forEach(panel => {
   }
   function refreshColors(choice) {
     for (const color of colors) {
-      const available = choice ? !!selectedLine(choice, color) : options.some(o => selectedLine(o, color));
+      const available = choice ? !!selectedLine(choice, color) : disableColorOnly || options.some(o => selectedLine(o, color));
       markStock(color, available, available || disableColorOnly ? '' : 'Out of stock');
     }
   }
@@ -1687,6 +1687,15 @@ document.querySelectorAll('.add-to-cart-panel').forEach(panel => {
   });
   update();
 });
+
+// Move sold-out catalogue cards behind available products.
+const feed = document.querySelector('.feed');
+const firstSoldOut = feed.querySelector('.product-card.out-of-stock');
+if (firstSoldOut) {
+  for (const card of [...feed.querySelectorAll('.product-card:not(.out-of-stock):not(.manual-card)')]) {
+    if (firstSoldOut.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING) feed.insertBefore(card, firstSoldOut);
+  }
+}
 
 function addLine(line) {
   const next = validatedCart([...cart, line]);
